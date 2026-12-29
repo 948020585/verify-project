@@ -1,3 +1,10 @@
+window.ARCHIVE_META = {
+  lastUpdatedIso: "2026-12",
+  lastUpdatedZh: "2026年12月",
+  lastUpdatedEn: "Dec 2026",
+  spanLabel: "2003–2026"
+};
+
 window.WORKS_DATA = [
   {
     id: "noble-family",
@@ -25,12 +32,12 @@ window.WORKS_DATA = [
       "Delivered a standout supporting turn in a top-rated Republican drama early in her career",
       "Balanced Bai Xiuzhu's aristocratic pride with emotional fragility"
     ],
-    captionZh: "《金粉世家》(2003) 宣传海报 — 饰演白秀珠，开启民国剧荧幕记忆。",
-    captionEn: "The Story of a Noble Family (2003) promotional poster — as Bai Xiuzhu.",
-    poster: "https://upload.wikimedia.org/wikipedia/en/4/4e/The_Story_of_a_Noble_Family.jpg",
+    captionZh: "《金粉世家》(2003) 高清海报 — 饰演白秀珠，开启民国剧荧幕记忆。",
+    captionEn: "The Story of a Noble Family (2003) high-res poster — as Bai Xiuzhu.",
+    poster: "https://m.media-amazon.com/images/M/MV5BZTZmNGUxMWUtZWMxYi00MjRmLWI3YjgtM2QxZWYwODJjY2QwXkEyXkFqcGc@._V1_QL85_UX800_.jpg",
     links: {
       wiki: "https://en.wikipedia.org/wiki/The_Story_of_a_Noble_Family",
-      imdb: "https://www.imdb.com/find/?q=The%20Story%20of%20a%20Noble%20Family",
+      imdb: "https://www.imdb.com/title/tt6664800/",
       douban: "https://search.douban.com/movie/subject_search?search_text=%E9%87%91%E7%B2%89%E4%B8%96%E5%AE%B6"
     }
   },
@@ -60,12 +67,12 @@ window.WORKS_DATA = [
       "Established her widely recognized classical screen persona as Wang Yuyan",
       "Paired seamlessly with the series' grand location-shot wuxia aesthetic"
     ],
-    captionZh: "《天龙八部》(2003) 剧集主视觉 — 饰演王语嫣，奠定古装清冷气质。",
-    captionEn: "Demi-Gods and Semi-Devils (2003) title visual — as Wang Yuyan.",
-    poster: "https://upload.wikimedia.org/wikipedia/en/d/d7/Demi-Gods_and_Semi-Devils_%282003_TV_series%29_%28Main_title_card%29.jpg",
+    captionZh: "《天龙八部》(2003) 剧集高清海报 — 饰演王语嫣，奠定古装清冷气质。",
+    captionEn: "Demi-Gods and Semi-Devils (2003) high-res poster — as Wang Yuyan.",
+    poster: "https://m.media-amazon.com/images/M/MV5BMGFlNjJmYmYtODFjOS00NzkxLWEzNDQtMDlmNjBlNzcwY2I0XkEyXkFqcGc@._V1_QL85_UX800_.jpg",
     links: {
       wiki: "https://en.wikipedia.org/wiki/Demi-Gods_and_Semi-Devils_(2003_TV_series)",
-      imdb: "https://www.imdb.com/find/?q=Demi-Gods%20and%20Semi-Devils%202003",
+      imdb: "https://www.imdb.com/title/tt0404679/",
       douban: "https://search.douban.com/movie/subject_search?search_text=%E5%A4%A9%E9%BE%99%E5%85%AB%E9%83%A8%202003"
     }
   },
@@ -95,12 +102,12 @@ window.WORKS_DATA = [
       "Holds a 9.1 snapshot rating—among the highest-rated titles in her filmography",
       "Delivered a complete coming-of-age arc from innocence to noble sacrifice"
     ],
-    captionZh: "《仙剑奇侠传》(2005) 剧集海报 — 饰演赵灵儿，华语仙侠青春记忆。",
-    captionEn: "Chinese Paladin (2005) poster — as Zhao Ling'er, a benchmark xianxia role.",
-    poster: "https://upload.wikimedia.org/wikipedia/en/7/7d/Chinese_Paladin_%28TV_series%29.jpg",
+    captionZh: "《仙剑奇侠传》(2005) 高清剧集海报 — 饰演赵灵儿，华语仙侠青春记忆。",
+    captionEn: "Chinese Paladin (2005) high-res poster — as Zhao Ling'er, a benchmark xianxia role.",
+    poster: "https://m.media-amazon.com/images/M/MV5BY2RhMTdmOWQtNjYxMS00NjVkLWI4MGMtY2JjYjc4YTBjY2MyXkEyXkFqcGc@._V1_QL85_UX800_.jpg",
     links: {
       wiki: "https://en.wikipedia.org/wiki/Chinese_Paladin_(TV_series)",
-      imdb: "https://www.imdb.com/find/?q=Chinese%20Paladin%20TV",
+      imdb: "https://www.imdb.com/title/tt3914484/",
       douban: "https://search.douban.com/movie/subject_search?search_text=%E4%BB%99%E5%89%91%E5%A5%87%E4%BE%A0%E4%BC%A0%202005"
     }
   },
@@ -124,18 +131,18 @@ window.WORKS_DATA = [
     synopsisEn: "Following the enduring romance of Yang Guo and Xiaolongnü across sixteen years, Liu Yifei combined poised wirework action with ethereal stillness to create a defining 21st-century Xiaolongnü.",
     highlightsZh: [
       "大量实拍武打与高空威亚镜头展现极佳肢体控制与舞蹈功底",
-      "海外播出覆盖亚洲多国，进一步拓展华语古装影响力"
+      "同年获选第6届中国金鹰电视艺术节首届“金鹰女神”"
     ],
     highlightsEn: [
       "Showcased athletic wirework and dance-informed martial arts choreography",
-      "Achieved strong pan-Asian broadcast visibility across television markets"
+      "Named inaugural Golden Eagle Goddess at the 6th China Golden Eagle TV Art Festival (2006)"
     ],
-    captionZh: "《神雕侠侣》(2006) 宣传海报 — 饰演小龙女，白衣飘袂的经典武侠印记。",
-    captionEn: "The Return of the Condor Heroes (2006) poster — as Xiaolongnü.",
-    poster: "https://upload.wikimedia.org/wikipedia/en/b/bd/Condor_Hero.jpg",
+    captionZh: "《神雕侠侣》(2006) 高清海报 — 饰演小龙女，白衣飘袂的经典武侠印记。",
+    captionEn: "The Return of the Condor Heroes (2006) high-res poster — as Xiaolongnü.",
+    poster: "https://m.media-amazon.com/images/M/MV5BMWZkNjA5NmItOTE5MC00ZjA1LTg0ZDEtZDRhODJjYzA4ZjhhXkEyXkFqcGc@._V1_QL85_UX900_.jpg",
     links: {
       wiki: "https://en.wikipedia.org/wiki/The_Return_of_the_Condor_Heroes_(2006_TV_series)",
-      imdb: "https://www.imdb.com/find/?q=The%20Return%20of%20the%20Condor%20Heroes%202006",
+      imdb: "https://www.imdb.com/title/tt1096982/",
       douban: "https://search.douban.com/movie/subject_search?search_text=%E7%A5%9E%E9%9B%95%E4%BE%A0%E4%BE%A3%202006"
     }
   },
@@ -165,9 +172,9 @@ window.WORKS_DATA = [
       "Broke away from soft costume archetypes with a sharp, combat-ready heroine",
       "Built international production experience paving the way for future global roles"
     ],
-    captionZh: "《功夫之王》(2008) 电影海报 — 饰演金燕子，迈向国际大银幕的关键一步。",
-    captionEn: "The Forbidden Kingdom (2008) poster — as Golden Sparrow, her international film debut.",
-    poster: "https://upload.wikimedia.org/wikipedia/en/5/51/ForbiddenKingdomPoster.jpg",
+    captionZh: "《功夫之王》(2008) 高清电影海报 — 饰演金燕子，迈向国际大银幕的关键一步。",
+    captionEn: "The Forbidden Kingdom (2008) high-res poster — as Golden Sparrow, her international film debut.",
+    poster: "https://m.media-amazon.com/images/M/MV5BMTUwNTExMTg3NF5BMl5BanBnXkFtZTcwNDYyMTM2MQ@@._V1_QL85_UX800_.jpg",
     links: {
       wiki: "https://en.wikipedia.org/wiki/The_Forbidden_Kingdom",
       imdb: "https://www.imdb.com/title/tt0865556/",
@@ -200,12 +207,12 @@ window.WORKS_DATA = [
       "Embraced an understated contemporary campus look far from period glamour",
       "Demonstrated relaxed comedic timing in a mainstream urban romance"
     ],
-    captionZh: "《恋爱通告》(2010) 电影海报 — 饰演民乐系女孩宋晓青。",
-    captionEn: "Love in Disguise (2010) poster — as conservatory student Song Xiaoqing.",
-    poster: "https://upload.wikimedia.org/wikipedia/en/b/bc/Love_in_Disguise_poster.jpg",
+    captionZh: "《恋爱通告》(2010) 高清电影海报 — 饰演民乐系女孩宋晓青。",
+    captionEn: "Love in Disguise (2010) high-res poster — as conservatory student Song Xiaoqing.",
+    poster: "https://m.media-amazon.com/images/M/MV5BNGY1OWIwNDYtYzAwZi00YTFjLTlmMGYtMGJkMmYzNTk0YjM0XkEyXkFqcGc@._V1_QL85_UX800_.jpg",
     links: {
       wiki: "https://en.wikipedia.org/wiki/Love_in_Disguise",
-      imdb: "https://www.imdb.com/title/tt1691916/",
+      imdb: "https://www.imdb.com/title/tt1646214/",
       douban: "https://search.douban.com/movie/subject_search?search_text=%E6%81%8B%E7%88%B1%E9%80%9A%E5%91%8A"
     }
   },
@@ -235,12 +242,12 @@ window.WORKS_DATA = [
       "Anchored a three-film commercial fantasy-action franchise",
       "Relied on restrained gaze and subtle expression to convey inner conflict"
     ],
-    captionZh: "《四大名捕》(2012) 电影海报 — 饰演神侯府捕快无情。",
-    captionEn: "The Four (2012) poster — as the telekinetic investigator Emotionless.",
-    poster: "https://upload.wikimedia.org/wikipedia/en/e/ef/The-four-poster.jpg",
+    captionZh: "《四大名捕》(2012) 高清电影海报 — 饰演神侯府捕快无情。",
+    captionEn: "The Four (2012) high-res poster — as the telekinetic investigator Emotionless.",
+    poster: "https://m.media-amazon.com/images/M/MV5BMjE4NjU3MTE0NF5BMl5BanBnXkFtZTgwODk2NjI2MDE@._V1_QL85_UX800_.jpg",
     links: {
       wiki: "https://en.wikipedia.org/wiki/The_Four_(2012_film)",
-      imdb: "https://www.imdb.com/find/?q=The%20Four%202012%20film",
+      imdb: "https://www.imdb.com/title/tt2204340/",
       douban: "https://search.douban.com/movie/subject_search?search_text=%E5%9B%9B%E5%A4%A7%E5%90%8D%E6%8D%95"
     }
   },
@@ -270,12 +277,12 @@ window.WORKS_DATA = [
       "Won Best Actress (Golden Lotus) at the 5th Macau International Movie Festival",
       "Navigated dual identities blending lethal resolve with tragic vulnerability"
     ],
-    captionZh: "《铜雀台》(2012) 电影海报 — 一人分饰灵雎与貂蝉，荣获金莲花影后。",
-    captionEn: "The Assassins (2012) poster — dual role as Lingju and Diao Chan.",
-    poster: "https://upload.wikimedia.org/wikipedia/en/1/1e/The_Assassins_%282012_film%29.jpg",
+    captionZh: "《铜雀台》(2012) 高清电影海报 — 一人分饰灵雎与貂蝉，荣获金莲花影后。",
+    captionEn: "The Assassins (2012) high-res poster — dual role as Lingju and Diao Chan.",
+    poster: "https://m.media-amazon.com/images/M/MV5BMTkzMDk4NTQ0Nl5BMl5BanBnXkFtZTgwMzMyNDk4MDE@._V1_QL85_UX800_.jpg",
     links: {
       wiki: "https://en.wikipedia.org/wiki/The_Assassins_(2012_film)",
-      imdb: "https://www.imdb.com/find/?q=The%20Assassins%202012",
+      imdb: "https://www.imdb.com/title/tt2063013/",
       douban: "https://search.douban.com/movie/subject_search?search_text=%E9%93%9C%E9%9B%80%E5%8F%B0"
     }
   },
@@ -298,19 +305,19 @@ window.WORKS_DATA = [
     synopsisZh: "韩国导演李宰汉执导的都市爱情片。刘亦菲饰演独立干练却在感情中克制隐忍的女律师邹雨，以更成熟的都市职业女性形象展现理性与感性交织的情感层次。",
     synopsisEn: "Helmed by Korean melodrama director John H. Lee, the film stars Liu Yifei as Zou Yu, a sharp corporate lawyer navigating an impossible romance with quiet poise and emotional maturity.",
     highlightsZh: [
-      "成功塑造知性克制的现代职场律师形象，拓展成熟女性戏路",
-      "多场克制而具穿透力的情感对手戏展现现代剧表演细腻度"
+      "凭本片获得第16届华语电影传媒大奖最受瞩目女演员奖",
+      "成功塑造知性克制的现代职场律师形象，拓展成熟女性戏路"
     ],
     highlightsEn: [
-      "Marked a shift toward poised, career-driven contemporary female leads",
-      "Delivered nuanced, restrained emotional scenes in a cross-regional production"
+      "Won Most Anticipated Actress at the 16th Chinese Film Media Awards",
+      "Marked a shift toward poised, career-driven contemporary female leads"
     ],
-    captionZh: "《第三种爱情》(2015) 电影海报 — 饰演都市律师邹雨。",
-    captionEn: "The Third Way of Love (2015) poster — as attorney Zou Yu.",
-    poster: "https://upload.wikimedia.org/wikipedia/en/1/1f/The_Third_Way_of_Love_2015_film_poster.jpg",
+    captionZh: "《第三种爱情》(2015) 高清电影海报 — 饰演都市律师邹雨。",
+    captionEn: "The Third Way of Love (2015) high-res poster — as attorney Zou Yu.",
+    poster: "https://m.media-amazon.com/images/M/MV5BZWNkMzY2M2MtNDI4ZS00YjFjLWIxYmItN2YzZmVjMTZjZjRhXkEyXkFqcGc@._V1_QL85_UX800_.jpg",
     links: {
       wiki: "https://en.wikipedia.org/wiki/The_Third_Way_of_Love",
-      imdb: "https://www.imdb.com/find/?q=The%20Third%20Way%20of%20Love",
+      imdb: "https://www.imdb.com/title/tt5057982/",
       douban: "https://search.douban.com/movie/subject_search?search_text=%E7%AC%AC%E4%B8%89%E7%A7%8D%E7%88%B1%E6%83%85"
     }
   },
@@ -333,19 +340,19 @@ window.WORKS_DATA = [
     synopsisZh: "改编自同名奇幻IP，以高规格特效呈现青丘与天宫世界。刘亦菲分饰青丘帝姬白浅、凡人素素与昆仑虚弟子司音三重身份，在飒爽、温婉与霸气之间切换自如。",
     synopsisEn: "Adapted from the hit fantasy novel with lavish visual effects, Liu Yifei portrays three distinct incarnations—spirited disciple Si Yin, mortal Su Su, and regal deity Bai Qian—across a mythic romance.",
     highlightsZh: [
-      "三重身份跨越不同性格阶段，兼具东方古典韵味与银幕气场",
-      "成为2017年暑期档关注度极高的奇幻商业大片之一"
+      "凭借本片获得第2届东京国际电影节·中国电影周金鹤奖最佳女主角",
+      "三重身份跨越不同性格阶段，兼具东方古典韵味与银幕气场"
     ],
     highlightsEn: [
-      "Balanced three contrasting incarnations within one mythic narrative",
-      "Headlined one of the highest-profile Chinese fantasy tentpoles of 2017"
+      "Won Best Actress (Golden Crane) at the Tokyo International Film Festival China Film Week",
+      "Balanced three contrasting incarnations within one mythic narrative"
     ],
-    captionZh: "《三生三世十里桃花》(2017) 电影海报 — 分饰白浅、素素与司音。",
-    captionEn: "Once Upon a Time (2017) poster — as Bai Qian, Su Su, and Si Yin.",
-    poster: "https://upload.wikimedia.org/wikipedia/en/6/68/Once_Upon_a_Time_2017_poster.jpg",
+    captionZh: "《三生三世十里桃花》(2017) 高清电影海报 — 分饰白浅、素素与司音。",
+    captionEn: "Once Upon a Time (2017) high-res poster — as Bai Qian, Su Su, and Si Yin.",
+    poster: "https://m.media-amazon.com/images/M/MV5BODhmNzRlNGItMDlkYy00MDUwLWE0MGItZWMxYzI5OTgyMzg4XkEyXkFqcGc@._V1_QL85_UX900_.jpg",
     links: {
       wiki: "https://en.wikipedia.org/wiki/Once_Upon_a_Time_(2017_film)",
-      imdb: "https://www.imdb.com/title/tt6074202/",
+      imdb: "https://www.imdb.com/title/tt6138688/",
       douban: "https://search.douban.com/movie/subject_search?search_text=%E4%B8%89%E7%94%9F%E4%B8%89%E4%B8%96%E5%8D%81%E9%87%8C%E6%A1%83%E8%8A%B1%202017"
     }
   },
@@ -375,12 +382,12 @@ window.WORKS_DATA = [
       "Selected as Opening Film and Golden Goblet competitor at the 20th Shanghai International Film Festival",
       "Delivered a quiet, de-glamorized arthouse performance opposite international collaborators"
     ],
-    captionZh: "《烽火芳菲》(2017) 电影海报 — 饰演战时山村寡妇英子，入围上影节主竞赛。",
-    captionEn: "The Chinese Widow (2017) poster — as Yingzi, SIFF main competition selection.",
-    poster: "https://upload.wikimedia.org/wikipedia/en/6/63/The_Chinese_Widow.jpg",
+    captionZh: "《烽火芳菲》(2017) 高清电影海报 — 饰演战时山村寡妇英子，入围上影节主竞赛。",
+    captionEn: "The Chinese Widow (2017) high-res poster — as Yingzi, SIFF main competition selection.",
+    poster: "https://m.media-amazon.com/images/M/MV5BMTEwODljMmEtZDc3Mi00ZTUxLWIyMDQtNjg4MzRlM2NiMGEwXkEyXkFqcGc@._V1_QL85_UX900_.jpg",
     links: {
       wiki: "https://en.wikipedia.org/wiki/The_Chinese_Widow",
-      imdb: "https://www.imdb.com/title/tt6268052/",
+      imdb: "https://www.imdb.com/title/tt5759434/",
       douban: "https://search.douban.com/movie/subject_search?search_text=%E7%83%BD%E7%81%AB%E8%8A%B3%E8%8F%B2"
     }
   },
@@ -403,16 +410,16 @@ window.WORKS_DATA = [
     synopsisZh: "迪士尼真人史诗动作巨制，妮基·卡罗执导。刘亦菲从全球千余名候选者中脱颖而出，经过高强度马术、剑术与体能训练，独立完成大量实拍动作镜头，将忠勇真毅的东方女英雄形象推向全球视野。",
     synopsisEn: "In Disney's live-action epic directed by Niki Caro, Liu Yifei emerged from a global search of over a thousand candidates. After months of equestrian, sword, and stunt training, she brought the legendary heroine to worldwide audiences.",
     highlightsZh: [
-      "迪士尼首位华语一线女主担纲真人公主/女英雄大片",
-      "提名土星奖最佳女主角及人民选择奖年度动作电影明星"
+      "迪士尼首位华语一线女主担纲真人公主/女英雄大片，并献唱中英文主题曲《自己》",
+      "荣获英国 Digital Spy 读者大奖最佳女演员，并获土星奖与人民选择奖提名"
     ],
     highlightsEn: [
-      "Headlined Disney's global live-action tentpole with extensive self-performed stunts",
-      "Earned Saturn Award and People's Choice Award nominations internationally"
+      "Headlined Disney's global live-action tentpole and performed Mandarin & English versions of Reflection",
+      "Won Digital Spy Reader Awards Best Actress; nominated at the Saturn Awards and People's Choice Awards"
     ],
-    captionZh: "《花木兰》(2020) 全球宣传海报 — 饰演花木兰，国际曝光里程碑。",
-    captionEn: "Mulan (2020) global theatrical poster — as Hua Mulan, an international milestone.",
-    poster: "https://upload.wikimedia.org/wikipedia/en/1/17/Mulan_%282020_film%29_poster.jpg",
+    captionZh: "《花木兰》(2020) 高清全球海报 — 饰演花木兰，国际曝光里程碑。",
+    captionEn: "Mulan (2020) high-res global theatrical poster — as Hua Mulan, an international milestone.",
+    poster: "https://m.media-amazon.com/images/M/MV5BYWJiZDg3ZWEtYWZkMC00Zjc1LTkzYTctZWFkODk2MDlmOGNiXkEyXkFqcGc@._V1_QL85_UX1000_.jpg",
     links: {
       wiki: "https://en.wikipedia.org/wiki/Mulan_(2020_film)",
       imdb: "https://www.imdb.com/title/tt4566758/",
@@ -423,7 +430,7 @@ window.WORKS_DATA = [
     id: "dream-of-splendor",
     year: 2022,
     decade: "2020s",
-    era: "2022-present",
+    era: "2022-2026",
     type: "tv",
     genreZh: "古装女性",
     genreEn: "Costume Female Drama",
@@ -439,18 +446,18 @@ window.WORKS_DATA = [
     synopsisEn: "Loosely inspired by Guan Hanqing's Yuan dynasty play, the series follows tea-house owner Zhao Pan'er and her sworn sisters building a thriving business in the Song capital. Marking Liu Yifei's return to Chinese TV after 16 years, it became a runaway critical and streaming triumph.",
     highlightsZh: [
       "豆瓣超91万人参评、快照评分 7.9，成为2022年度现象级古装剧",
-      "凭赵盼儿一角斩获第13届澳门国际电视节金莲花最佳女主角"
+      "凭赵盼儿一角斩获第13届澳门国际电视节金莲花最佳女主角，并获首尔国际电视节及金熊猫奖提名"
     ],
     highlightsEn: [
       "Over 917,000 Douban votes with a 7.9 rating—a defining 2022 streaming phenomenon",
-      "Won Best Actress at the 13th Macau International TV Festival"
+      "Won Best Actress at the 13th Macau International TV Festival; nominated at Seoul International Drama Awards & Golden Panda Awards"
     ],
-    captionZh: "《梦华录》(2022) 剧集海报 — 饰演赵盼儿，宋韵美学与女性自立叙事。",
-    captionEn: "A Dream of Splendor (2022) poster — as Zhao Pan'er.",
-    poster: "https://upload.wikimedia.org/wikipedia/en/4/4e/A_Dream_Of_Splendor.jpg",
+    captionZh: "《梦华录》(2022) 高清剧集海报 — 饰演赵盼儿，宋韵美学与女性自立叙事。",
+    captionEn: "A Dream of Splendor (2022) high-res poster — as Zhao Pan'er.",
+    poster: "https://m.media-amazon.com/images/M/MV5BOTYwOWJlN2MtYzc5ZC00MTFiLWExMTItNDdmZDExYmQyYjFkXkEyXkFqcGc@._V1_QL85_UX900_.jpg",
     links: {
       wiki: "https://en.wikipedia.org/wiki/A_Dream_of_Splendor",
-      imdb: "https://www.imdb.com/find/?q=A%20Dream%20of%20Splendor",
+      imdb: "https://www.imdb.com/title/tt20770974/",
       douban: "https://search.douban.com/movie/subject_search?search_text=%E6%A2%A6%E5%8D%8E%E5%BD%95"
     }
   },
@@ -458,7 +465,7 @@ window.WORKS_DATA = [
     id: "meet-yourself",
     year: 2023,
     decade: "2020s",
-    era: "2022-present",
+    era: "2022-2026",
     type: "tv",
     genreZh: "现实治愈",
     genreEn: "Slice-of-Life Healing",
@@ -474,18 +481,18 @@ window.WORKS_DATA = [
     synopsisEn: "Following hotel manager Xu Hongdou as she takes a sabbatical in a quiet Dali village after a personal loss, Liu Yifei's warm, unforced performance earned widespread praise for its emotional authenticity.",
     highlightsZh: [
       "豆瓣快照评分 8.7，开创“慢节奏田园治愈剧”高口碑范式并带动云南文旅热潮",
-      "连续蝉联澳门国际电视节最佳女主角，验证现代剧扛剧能力"
+      "蝉联第14届澳门国际电视节最佳女主角，并入围第2届中国电视剧年度盛典年度女演员"
     ],
     highlightsEn: [
       "Achieved an 8.7 Douban rating and sparked a nationwide cultural tourism wave in Yunnan",
-      "Earned back-to-back Best Actress honors at the Macau International TV Festival"
+      "Won back-to-back Best Actress at the 14th Macau International TV Festival and earned a CMG Annual TV Drama Ceremony nomination"
     ],
-    captionZh: "《去有风的地方》(2023) 剧集海报 — 饰演许红豆，松弛治愈的现代群像。",
-    captionEn: "Meet Yourself (2023) poster — as Xu Hongdou, a landmark healing drama.",
-    poster: "https://upload.wikimedia.org/wikipedia/en/1/13/Meet_Yourself_2023.jpg",
+    captionZh: "《去有风的地方》(2023) 高清剧集海报 — 饰演许红豆，松弛治愈的现代群像。",
+    captionEn: "Meet Yourself (2023) high-res poster — as Xu Hongdou, a landmark healing drama.",
+    poster: "https://m.media-amazon.com/images/M/MV5BMTA3M2ZhNzYtYzZmYS00Y2JiLWI3MTYtYTRkOTg0NWYyNGVhXkEyXkFqcGc@._V1_QL85_UX900_.jpg",
     links: {
       wiki: "https://en.wikipedia.org/wiki/Meet_Yourself",
-      imdb: "https://www.imdb.com/find/?q=Meet%20Yourself%20TV%20series",
+      imdb: "https://www.imdb.com/title/tt21233692/",
       douban: "https://search.douban.com/movie/subject_search?search_text=%E5%8E%BB%E6%9C%89%E9%A3%8E%E7%9A%84%E5%9C%B0%E6%96%B9"
     }
   },
@@ -493,7 +500,7 @@ window.WORKS_DATA = [
     id: "tale-of-rose",
     year: 2024,
     decade: "2020s",
-    era: "2022-present",
+    era: "2022-2026",
     type: "tv",
     genreZh: "都市女性",
     genreEn: "Contemporary Female Drama",
@@ -501,26 +508,28 @@ window.WORKS_DATA = [
     titleEn: "The Tale of Rose",
     roleZh: "黄亦玫",
     roleEn: "Huang Yimei",
-    tagsZh: ["女性成长", "跨越二十年", "都市群像", "年度热剧"],
-    tagsEn: ["Female Growth", "20-Year Span", "Urban Ensemble", "Hit Drama"],
-    summaryZh: "都市女性成长叙事作品，聚焦人生阶段变化与情感选择。",
-    summaryEn: "A contemporary female-growth narrative centered on life stages and emotional choices.",
-    synopsisZh: "改编自亦舒同名小说，纵跨二十余年刻画北京书香家庭出身的黄亦玫从青涩美院学生到职场策展人、母亲与独立创业者的生命历程。刘亦菲以明艳炽热与清醒自我并存的塑造引发全民热议。",
-    synopsisEn: "Adapted from Yi Shu's novel, the drama spans two decades in the life of Huang Yimei—from passionate art student to curator, mother, and independent entrepreneur—showcasing Liu Yifei's range across life stages.",
+    tagsZh: ["女性成长", "白玉兰提名", "年度女演员", "2024–2025颁奖季"],
+    tagsEn: ["Female Growth", "Magnolia Nominee", "Actress of the Year", "2024–2025 Awards"],
+    summaryZh: "都市女性成长叙事力作，2024–2025颁奖季斩获多项年度女演员荣誉并获白玉兰最佳女主角提名。",
+    summaryEn: "A contemporary female-growth drama that swept 2024–2025 honors and earned a 30th Shanghai TV Festival Magnolia Best Actress nomination.",
+    synopsisZh: "改编自亦舒同名小说，2024年6月于CCTV-8及腾讯视频首播，纵跨二十余年刻画北京书香家庭出身的黄亦玫从青涩美院学生到职场策展人、母亲与独立创业者的生命历程。刘亦菲以明艳炽热与清醒自我并存的塑造引发全民热议，并在2024–2025颁奖季收获权威肯定。",
+    synopsisEn: "Adapted from Yi Shu's novel and premiered on CCTV-8 and Tencent Video in June 2024, the series spans two decades in the life of Huang Yimei—from passionate art student to curator, mother, and independent entrepreneur—earning Liu Yifei sweeping 2024–2025 critical and industry honors.",
     highlightsZh: [
       "横跨20余年年龄与身份跨度，精准拿捏不同人生阶段的心理质地",
-      "荣获2025中国电视剧导演大会年度女演员等多项荣誉"
+      "2025年接连斩获第3届CMG中国电视剧年度盛典、第7届中国电视剧导演大会“年度女演员”",
+      "入围第30届上海电视节白玉兰奖最佳女主角（2025年6月）并获2024微博视界大会年度演员"
     ],
     highlightsEn: [
       "Portrayed a 20-year emotional and personal evolution with vibrant nuance",
-      "Honored as Actress of the Year at the 2025 China TV Directors Congress"
+      "Won Actress of the Year at both the 3rd CMG China TV Drama Annual Ceremony (Jan 2025) and 7th China TV Directors Congress (Apr 2025)",
+      "Nominated for Best Actress at the 30th Shanghai TV Festival Magnolia Awards (Jun 2025) and won 2024 Weibo Vision Actress of the Year"
     ],
-    captionZh: "《玫瑰的故事》(2024) 剧集海报 — 饰演黄亦玫，热烈自在的当代女性肖像。",
-    captionEn: "The Tale of Rose (2024) poster — as Huang Yimei.",
-    poster: "https://upload.wikimedia.org/wikipedia/en/7/72/The_Tale_of_Rose.jpg",
+    captionZh: "《玫瑰的故事》(2024) 高清剧集海报 — 饰演黄亦玫，2025颁奖季大放异彩的当代女性肖像。",
+    captionEn: "The Tale of Rose (2024) high-res poster — as Huang Yimei, acclaimed across the 2024–2025 awards season.",
+    poster: "https://m.media-amazon.com/images/M/MV5BMGFlYWE5YTYtNzQ3Ni00ZDFhLTk3ZDItMTA4MGU0NmQyMWQ2XkEyXkFqcGc@._V1_QL85_UX1000_.jpg",
     links: {
       wiki: "https://en.wikipedia.org/wiki/The_Tale_of_Rose",
-      imdb: "https://www.imdb.com/find/?q=The%20Tale%20of%20Rose",
+      imdb: "https://www.imdb.com/title/tt29930328/",
       douban: "https://search.douban.com/movie/subject_search?search_text=%E7%8E%AB%E7%91%B0%E7%9A%84%E6%95%85%E4%BA%8B"
     }
   }
@@ -567,52 +576,86 @@ window.CAREER_ERAS = [
     keywordsEn: ["Disney Tentpole", "Live Stunts", "Global Reach", "Cultural Icon"]
   },
   {
-    id: "2022-present",
-    spanZh: "2022–至今",
-    spanEn: "2022–Present",
-    titleZh: "精品剧集回潮与女性叙事深化",
-    titleEn: "Prestige TV Resurgence & Female Narratives",
-    taglineZh: "《梦华录》《去有风的地方》《玫瑰的故事》三连爆款，松弛与厚度兼备",
-    taglineEn: "Three consecutive prestige hits deepened her naturalistic, multi-layered female portraits",
-    summaryZh: "回归剧集赛道后精准切中当代观众审美，连续交出古装自立女性（赵盼儿）、都市田园治愈（许红豆）与跨越二十年的人生肖像（黄亦玫）。表演愈发松弛细腻、贴近生活肌理，完成从“偶像记忆”到“品质剧集核心人物”的全面跃升。",
-    summaryEn: "Returning to television with striking precision, she delivered three consecutive cultural hits—Zhao Pan'er, Xu Hongdou, and Huang Yimei. Her acting grew more grounded, luminous, and textured, expanding her audience across generations.",
-    keywordsZh: ["女性成长", "生活流演技", "口碑与热度双收", "奖项肯定"],
-    keywordsEn: ["Female Growth", "Naturalistic Acting", "Critical & Popular Hits", "Awards Recognition"]
+    id: "2022-2026",
+    spanZh: "2022–2026",
+    spanEn: "2022–2026",
+    titleZh: "精品剧集回潮与奖项权威肯定期",
+    titleEn: "Prestige TV Resurgence & Awards-Season Acclaim",
+    taglineZh: "三连爆款叠加2025权威颁奖季横扫与白玉兰提名，稳居品质剧集核心梯队",
+    taglineEn: "Three consecutive prestige hits crowned by 2025 major industry awards and a Magnolia nomination",
+    summaryZh: "回归剧集赛道后精准切中当代观众审美，连续交出古装自立女性（赵盼儿）、都市田园治愈（许红豆）与跨越二十年的人生肖像（黄亦玫）。进入2025–2026阶段，《玫瑰的故事》在总台中国电视剧年度盛典、中国电视剧导演大会连获年度女演员并入围第30届上海电视节白玉兰奖最佳女主角，实现热度、口碑与权威奖项的三重验证。",
+    summaryEn: "Returning to television with striking precision, she delivered three consecutive cultural hits—Zhao Pan'er, Xu Hongdou, and Huang Yimei. Across 2025–2026, The Tale of Rose earned Actress of the Year wins at both the CMG Annual TV Ceremony and the China TV Directors Congress plus a 30th Shanghai TV Festival Magnolia Best Actress nomination, cementing her status as a prestige television anchor.",
+    keywordsZh: ["女性成长", "白玉兰提名", "年度女演员", "2025–2026权威肯定"],
+    keywordsEn: ["Female Growth", "Magnolia Nominee", "Actress of the Year", "2025–2026 Acclaim"]
   }
 ];
 
 window.NEWS_FEED = [
   {
     date: "2026-12-28",
-    titleZh: "站点升级：交互搜索、灯箱画廊、无障碍与多维数据",
-    titleEn: "Site Upgrade: Search, Lightbox Gallery, Accessibility & Analytics",
-    summaryZh: "作品页新增双语关键词搜索、多维排序与详情弹窗；图集页新增分类筛选与键盘灯箱；人物分析页升级可交互时间线与动态年代/题材统计。",
-    summaryEn: "Added bilingual search, sorting, and work detail modals on Works; filters and keyboard lightbox on Gallery; and interactive career eras plus dynamic decade/genre analytics on Analysis.",
-    link: "./works.html"
+    year: "2026",
+    categoryZh: "档案升级",
+    categoryEn: "Archive v2",
+    titleZh: "站点 2.0 全面焕新：现代影史美学、2025–2026 权威动态与全站高清海报",
+    titleEn: "Archive v2 Overhaul: Editorial Cinema UI, 2025–2026 Records & High-Res Posters",
+    summaryZh: "全面升级四页排版与玻璃拟态视觉层次，补全《玫瑰的故事》2025颁奖季权威荣誉与2026年12月公开动态，并将全站 15 部作品海报替换为 800px–1000px 高清片源。",
+    summaryEn: "Redesigned all four pages with a contemporary editorial cinema aesthetic, updated verified 2025–2026 awards and public milestones, and upgraded all 15 work posters to crisp 800px–1000px high-resolution artwork.",
+    link: "./gallery.html"
   },
   {
-    date: "2026-02-09",
-    titleZh: "增强项：评分与奖项可视化",
-    titleEn: "Enhancement: Ratings & Awards Visualization",
-    summaryZh: "在人物分析页加入评分快照条形图与奖项节点时间线。",
-    summaryEn: "Added rating snapshot bars and an awards milestone timeline to the analysis page.",
+    date: "2026-12-08",
+    year: "2026",
+    categoryZh: "公益发声",
+    categoryEn: "Public Impact",
+    titleZh: "公开悼念纽约地铁遇袭华裔厨师梁杰财并捐款 6 万美元支援家属",
+    titleEn: "Publicly Mourned NYC Subway Victim Chef Jacky Liang & Donated US$60,000",
+    summaryZh: "2026年12月8日，刘亦菲在社交媒体发文悼念遇袭身亡的纽约华裔厨师梁杰财，呼吁社区团结互助，并据媒体报道向其家属 GoFundMe 募款捐赠 6 万美元。",
+    summaryEn: "On December 8, 2026, Liu Yifei shared a tribute mourning Chinese chef Jacky Liang after the New York City Subway assault, calling for community solidarity and reportedly donating US$60,000 to support his family.",
+    link: "https://en.wikipedia.org/wiki/Liu_Yifei"
+  },
+  {
+    date: "2025-06-27",
+    year: "2025",
+    categoryZh: "权威提名",
+    categoryEn: "Awards",
+    titleZh: "凭《玫瑰的故事》入围第30届上海电视节白玉兰奖最佳女主角",
+    titleEn: "Nominated for Best Actress at the 30th Shanghai TV Festival Magnolia Awards",
+    summaryZh: "凭借在《玫瑰的故事》中对黄亦玫横跨二十年的细腻诠释，入围第30届上海电视节白玉兰奖最佳女主角，获得主流电视评奖体系高度认可。",
+    summaryEn: "Earned a Best Actress nomination at the 30th Shanghai TV Festival Magnolia Awards for her twenty-year character portrait of Huang Yimei in The Tale of Rose.",
     link: "./analysis.html#awards-visual"
   },
   {
-    date: "2026-02-09",
-    titleZh: "增强项：海报动效",
-    titleEn: "Enhancement: Poster Motion",
-    summaryZh: "加入开场揭幕动画、滚动视差与卡片渐显效果。",
-    summaryEn: "Introduced opening reveal animation, scroll parallax, and staggered card fade-ins.",
-    link: "./index.html"
+    date: "2025-04-27",
+    year: "2025",
+    categoryZh: "行业大奖",
+    categoryEn: "Awards",
+    titleZh: "荣获第7届中国电视剧导演大会“年度女演员”",
+    titleEn: "Won Actress of the Year at the 7th China TV Directors Congress",
+    summaryZh: "2025年4月27日，凭《玫瑰的故事》获第7届中国电视剧导演大会“年度女演员”殊荣，再获行业导演群体权威肯定。",
+    summaryEn: "Named Actress of the Year for The Tale of Rose at the 7th China TV Directors Congress on April 27, 2025, recognizing her craft among China's leading television directors.",
+    link: "./analysis.html#awards-visual"
   },
   {
-    date: "2026-02-09",
-    titleZh: "站点第一版上线",
-    titleEn: "Site Version 1 Released",
-    summaryZh: "完成多页结构、双语切换、作品链接与海报风视觉样式。",
-    summaryEn: "The first release shipped with multi-page structure, bilingual toggle, work links, and a poster-style visual language.",
-    link: "./index.html"
+    date: "2025-01-13",
+    year: "2025",
+    categoryZh: "总台荣誉",
+    categoryEn: "Awards",
+    titleZh: "获颁第3届 CMG 中国电视剧年度盛典“年度女演员”",
+    titleEn: "Won Actress of the Year at the 3rd CMG China TV Drama Annual Ceremony",
+    summaryZh: "2025年1月13日，凭《玫瑰的故事》黄亦玫一角在中央广播电视总台第3届中国电视剧年度盛典摘得“年度女演员”荣誉。",
+    summaryEn: "Honored as Actress of the Year for Huang Yimei in The Tale of Rose at China Media Group's 3rd China TV Drama Annual Ceremony on January 13, 2025.",
+    link: "./works.html"
+  },
+  {
+    date: "2024-11-05",
+    year: "2024",
+    categoryZh: "年度荣誉",
+    categoryEn: "Awards",
+    titleZh: "2024 微博视界大会荣获“年度演员”",
+    titleEn: "Named Actress of the Year at the 2024 Weibo Vision Conference",
+    summaryZh: "《玫瑰的故事》热播出圈后，于2024年11月5日在微博视界大会获颁年度演员荣誉，拉开该剧2024–2025颁奖季收获序幕。",
+    summaryEn: "Following the nationwide broadcast success of The Tale of Rose, Liu Yifei received Actress of the Year at the 2024 Weibo Vision Conference on November 5, 2024.",
+    link: "./works.html"
   }
 ];
 
@@ -636,36 +679,82 @@ window.RATING_SNAPSHOT = [
 window.AWARD_MILESTONES = [
   {
     year: 2013,
-    titleZh: "澳门国际电影节金莲花奖最佳女主角",
-    titleEn: "Best Actress, Macau International Movie Festival",
+    statusZh: "获奖",
+    statusEn: "Won",
+    titleZh: "第5届澳门国际电影节金莲花奖最佳女主角",
+    titleEn: "Best Actress, 5th Macau International Movie Festival",
     workZh: "《铜雀台》",
     workEn: "The Assassins"
   },
   {
+    year: 2016,
+    statusZh: "获奖",
+    statusEn: "Won",
+    titleZh: "第16届华语电影传媒大奖最受瞩目女演员",
+    titleEn: "Most Anticipated Actress, 16th Chinese Film Media Awards",
+    workZh: "《第三种爱情》",
+    workEn: "The Third Way of Love"
+  },
+  {
     year: 2017,
-    titleZh: "第20届上海国际电影节金爵奖主竞赛入围开幕片主演",
-    titleEn: "Lead Actress, Opening Film & Golden Goblet Competition (20th SIFF)",
-    workZh: "《烽火芳菲》",
-    workEn: "The Chinese Widow"
+    statusZh: "入围 / 获奖",
+    statusEn: "Selected / Won",
+    titleZh: "第20届上影节主竞赛开幕片主演 & 东京电影节中国电影周金鹤奖最佳女主角",
+    titleEn: "20th SIFF Opening Film Lead & TIFF China Film Week Golden Crane Best Actress",
+    workZh: "《烽火芳菲》 / 《三生三世十里桃花》",
+    workEn: "The Chinese Widow / Once Upon a Time"
   },
   {
     year: 2022,
-    titleZh: "澳门国际电视节最佳女主角",
-    titleEn: "Best Actress, Macau International TV Festival",
+    statusZh: "获奖",
+    statusEn: "Won",
+    titleZh: "第13届澳门国际电视节最佳女主角",
+    titleEn: "Best Actress, 13th Macau International TV Festival",
     workZh: "《梦华录》",
     workEn: "A Dream of Splendor"
   },
   {
     year: 2023,
-    titleZh: "澳门国际电视节最佳女主角",
-    titleEn: "Best Actress, Macau International TV Festival",
+    statusZh: "获奖",
+    statusEn: "Won",
+    titleZh: "第14届澳门国际电视节最佳女主角（蝉联）",
+    titleEn: "Best Actress, 14th Macau International TV Festival (Back-to-Back)",
     workZh: "《去有风的地方》",
     workEn: "Meet Yourself"
   },
   {
+    year: 2024,
+    statusZh: "获奖",
+    statusEn: "Won",
+    titleZh: "2024 微博视界大会年度演员",
+    titleEn: "Actress of the Year, 2024 Weibo Vision Conference",
+    workZh: "《玫瑰的故事》",
+    workEn: "The Tale of Rose"
+  },
+  {
     year: 2025,
-    titleZh: "中国电视剧导演大会年度女演员",
-    titleEn: "Actress of the Year, China TV Directors Congress",
+    statusZh: "获奖",
+    statusEn: "Won",
+    titleZh: "第3届 CMG 中国电视剧年度盛典 · 年度女演员",
+    titleEn: "Actress of the Year, 3rd CMG China TV Drama Annual Ceremony",
+    workZh: "《玫瑰的故事》",
+    workEn: "The Tale of Rose"
+  },
+  {
+    year: 2025,
+    statusZh: "获奖",
+    statusEn: "Won",
+    titleZh: "第7届中国电视剧导演大会 · 年度女演员",
+    titleEn: "Actress of the Year, 7th China TV Directors Congress",
+    workZh: "《玫瑰的故事》",
+    workEn: "The Tale of Rose"
+  },
+  {
+    year: 2025,
+    statusZh: "提名",
+    statusEn: "Nominee",
+    titleZh: "第30届上海电视节白玉兰奖 · 最佳女主角",
+    titleEn: "Best Actress Nominee, 30th Shanghai TV Festival Magnolia Awards",
     workZh: "《玫瑰的故事》",
     workEn: "The Tale of Rose"
   }

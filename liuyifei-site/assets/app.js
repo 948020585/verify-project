@@ -15,6 +15,9 @@
       sortYearDesc: "年份：从新到旧",
       sortYearAsc: "年份：从旧到新",
       sortRatingDesc: "评分：从高到低",
+      decadeFilterLabel: "年代",
+      decadeAll: "全部年代",
+      newsAllYears: "全部",
       galleryWorkFilterLabel: "按作品",
       galleryAllWorks: "全部作品",
       linkWiki: "维基",
@@ -72,6 +75,9 @@
       sortYearDesc: "Year: Newest First",
       sortYearAsc: "Year: Oldest First",
       sortRatingDesc: "Rating: Highest First",
+      decadeFilterLabel: "Decade",
+      decadeAll: "All Decades",
+      newsAllYears: "All",
       galleryWorkFilterLabel: "Work",
       galleryAllWorks: "All Works",
       linkWiki: "Wiki",
@@ -121,14 +127,16 @@
 
   const state = {
     worksType: "all",
+    worksDecade: "all",
     worksSearch: "",
     worksSort: "year-desc",
+    newsYear: "all",
     galleryType: "all",
     galleryWorkId: "all",
     activeEraId:
       window.CAREER_ERAS && window.CAREER_ERAS.length
-        ? window.CAREER_ERAS[0].id
-        : "2003-2006"
+        ? window.CAREER_ERAS[window.CAREER_ERAS.length - 1].id
+        : "2022-2026"
   };
 
   // Modal & Lightbox runtime state
@@ -581,7 +589,9 @@
 
     const filtered = window.WORKS_DATA.filter((item) => {
       const typeOk = state.worksType === "all" || item.type === state.worksType;
-      return typeOk && matchesSearch(item, state.worksSearch);
+      const decadeOk =
+        state.worksDecade === "all" || item.decade === state.worksDecade;
+      return typeOk && decadeOk && matchesSearch(item, state.worksSearch);
     });
 
     const sorted = sortWorks(filtered, state.worksSort);
@@ -605,13 +615,16 @@
       `;
       empty.querySelector(".empty-reset-btn").addEventListener("click", () => {
         state.worksType = "all";
+        state.worksDecade = "all";
         state.worksSearch = "";
         state.worksSort = "year-desc";
         const searchInput = document.querySelector("#works-search");
         const clearBtn = document.querySelector("#works-search-clear");
+        const decadeSelect = document.querySelector("#works-decade");
         const sortSelect = document.querySelector("#works-sort");
         if (searchInput) searchInput.value = "";
         if (clearBtn) clearBtn.hidden = true;
+        if (decadeSelect) decadeSelect.value = state.worksDecade;
         if (sortSelect) sortSelect.value = state.worksSort;
         setupFilterButtons();
         renderWorks();
@@ -655,6 +668,7 @@
   function setupWorksControls() {
     const searchInput = document.querySelector("#works-search");
     const clearBtn = document.querySelector("#works-search-clear");
+    const decadeSelect = document.querySelector("#works-decade");
     const sortSelect = document.querySelector("#works-sort");
 
     if (searchInput && searchInput.dataset.bound !== "true") {
@@ -683,6 +697,16 @@
       });
     }
 
+    if (decadeSelect && decadeSelect.dataset.bound !== "true") {
+      decadeSelect.dataset.bound = "true";
+      decadeSelect.value = state.worksDecade;
+      decadeSelect.addEventListener("change", () => {
+        state.worksDecade = decadeSelect.value;
+        renderWorks();
+        setupReveal();
+      });
+    }
+
     if (sortSelect && sortSelect.dataset.bound !== "true") {
       sortSelect.dataset.bound = "true";
       sortSelect.value = state.worksSort;
@@ -701,13 +725,13 @@
     const total = window.WORKS_DATA.length;
     const tvCount = window.WORKS_DATA.filter((w) => w.type === "tv").length;
     const filmCount = window.WORKS_DATA.filter((w) => w.type === "film").length;
-    const years = window.WORKS_DATA.map((w) => w.year);
-    const span = Math.max(...years) - Math.min(...years) + 1;
+    const spanLabel =
+      (window.ARCHIVE_META && window.ARCHIVE_META.spanLabel) || "2003–2026";
 
     const items = [
       { value: `${total}`, label: text("statTotalWorks") },
       { value: `${tvCount} / ${filmCount}`, label: text("statTvFilm") },
-      { value: `${span} ${text("yearsUnit")}`, label: text("statCareerSpan") }
+      { value: spanLabel, label: text("statCareerSpan") }
     ];
 
     mount.innerHTML = items
@@ -993,22 +1017,69 @@
     });
   }
 
+  function renderNewsFilter() {
+    const bar = document.querySelector("#news-filter");
+    if (!bar || !window.NEWS_FEED) return;
+
+    const years = Array.from(
+      new Set(window.NEWS_FEED.map((item) => item.year).filter(Boolean))
+    ).sort((a, b) => Number(b) - Number(a));
+    const options = [{ key: "all", label: text("newsAllYears") }].concat(
+      years.map((y) => ({ key: y, label: y }))
+    );
+
+    bar.innerHTML = "";
+    options.forEach((opt) => {
+      const btn = document.createElement("button");
+      const isActive = state.newsYear === opt.key;
+      btn.type = "button";
+      btn.className = isActive ? "filter-btn is-active" : "filter-btn";
+      btn.textContent = opt.label;
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+      btn.addEventListener("click", () => {
+        state.newsYear = opt.key;
+        renderNewsFilter();
+        renderNews();
+        setupReveal();
+      });
+      bar.appendChild(btn);
+    });
+  }
+
   function renderNews() {
     const mount = document.querySelector("#news-grid");
     if (!mount || !window.NEWS_FEED) return;
 
+    const items = window.NEWS_FEED.filter(
+      (item) => state.newsYear === "all" || item.year === state.newsYear
+    );
+
     mount.innerHTML = "";
-    window.NEWS_FEED.forEach((item) => {
+    items.forEach((item) => {
       const title = currentLang === "zh" ? item.titleZh : item.titleEn;
       const summary = currentLang === "zh" ? item.summaryZh : item.summaryEn;
+      const category =
+        currentLang === "zh" ? item.categoryZh : item.categoryEn;
+      const isExternal = /^https?:\/\//i.test(item.link || "");
+      const linkAttrs = isExternal
+        ? ' target="_blank" rel="noopener noreferrer"'
+        : "";
+
       const card = document.createElement("article");
       card.className = "news-card reveal";
       card.setAttribute("data-reveal", "");
       card.innerHTML = `
-        <span class="news-date">${escapeHtml(item.date)}</span>
+        <div class="news-meta-row">
+          <span class="news-date">${escapeHtml(item.date)}</span>
+          ${
+            category
+              ? `<span class="news-category">${escapeHtml(category)}</span>`
+              : ""
+          }
+        </div>
         <h3 class="news-title">${escapeHtml(title)}</h3>
         <p class="news-summary">${escapeHtml(summary)}</p>
-        <a class="news-link" href="${escapeHtml(item.link)}" aria-label="${escapeHtml(
+        <a class="news-link" href="${escapeHtml(item.link)}"${linkAttrs} aria-label="${escapeHtml(
           `${text("updateLink")}: ${title}`
         )}">${escapeHtml(text("updateLink"))} &rarr;</a>
       `;
@@ -1038,10 +1109,13 @@
       : "--";
 
     if (kpiMount) {
+      const spanLabel =
+        (window.ARCHIVE_META && window.ARCHIVE_META.spanLabel) ||
+        `${minYear}–${maxYear}`;
       const kpis = [
         { value: `${total}`, label: text("statTotalWorks") },
         { value: `${tvCount} / ${filmCount}`, label: text("statTvFilm") },
-        { value: `${minYear}–${maxYear}`, label: text("statCareerSpan") },
+        { value: spanLabel, label: text("statCareerSpan") },
         { value: `${avgRating} / 10`, label: text("statAvgRating") }
       ];
       kpiMount.innerHTML = kpis
@@ -1299,12 +1373,21 @@
 
     mount.innerHTML = "";
     window.AWARD_MILESTONES.slice()
-      .sort((a, b) => a.year - b.year)
+      .sort((a, b) => b.year - a.year)
       .forEach((item) => {
+        const status = currentLang === "zh" ? item.statusZh : item.statusEn;
         const node = document.createElement("article");
         node.className = "mini-item";
         node.innerHTML = `
-          <h4>${item.year} · ${escapeHtml(
+          <div class="mini-item-head">
+            <span class="mini-year">${item.year}</span>
+            ${
+              status
+                ? `<span class="mini-status">${escapeHtml(status)}</span>`
+                : ""
+            }
+          </div>
+          <h4>${escapeHtml(
             currentLang === "zh" ? item.titleZh : item.titleEn
           )}</h4>
           <p>${escapeHtml(
@@ -1337,16 +1420,21 @@
           });
         },
         {
-          threshold: 0.08,
-          rootMargin: "0px 0px -4% 0px"
+          threshold: 0.01,
+          rootMargin: "0px 0px 120px 0px"
         }
       );
     }
 
+    const vh = window.innerHeight || 900;
     nodes.forEach((node, index) => {
+      if (node.getBoundingClientRect().top < vh + 120) {
+        node.classList.add("in");
+        return;
+      }
       if (observedRevealNodes.has(node)) return;
       observedRevealNodes.add(node);
-      node.style.transitionDelay = `${Math.min(index * 30, 240)}ms`;
+      node.style.transitionDelay = `${Math.min(index * 24, 180)}ms`;
       revealObserver.observe(node);
     });
   }
@@ -1490,6 +1578,7 @@
     renderFeatured();
     renderGalleryControls();
     renderGallery();
+    renderNewsFilter();
     renderNews();
     renderAnalysisOverview();
     renderCareerTimeline();
