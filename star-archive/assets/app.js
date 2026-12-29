@@ -278,16 +278,114 @@
     return zhVal || enVal || "";
   }
 
+  function escapeSvgText(raw) {
+    return String(raw || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   function buildFallbackSvgDataUri(label) {
     const initial = String(label || "SA").trim().slice(0, 2).toUpperCase();
-    const safeInitial = initial.replace(/[<>&"']/g, "");
+    const safeInitial = escapeSvgText(initial);
     const svg =
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600">` +
       `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">` +
       `<stop offset="0%" stop-color="#1e2952"/><stop offset="55%" stop-color="#3b49df"/><stop offset="100%" stop-color="#c81e64"/>` +
       `</linearGradient></defs>` +
       `<rect width="400" height="600" fill="url(#g)"/>` +
+      `<rect x="24" y="24" width="352" height="552" rx="14" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>` +
       `<text x="200" y="320" text-anchor="middle" fill="#ffffff" font-family="Georgia,serif" font-size="112" font-weight="700" opacity="0.92">${safeInitial}</text>` +
+      `</svg>`;
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  }
+
+  function wrapPosterTitleLines(title) {
+    const clean = String(title || "Untitled").trim();
+    if (!clean) return ["Untitled"];
+    const hasCjk = /[\u4e00-\u9fff]/.test(clean);
+    const maxCharsPerLine = hasCjk ? 8 : 14;
+    const lines = [];
+
+    if (hasCjk) {
+      for (let i = 0; i < clean.length && lines.length < 3; i += maxCharsPerLine) {
+        let chunk = clean.slice(i, i + maxCharsPerLine);
+        if (lines.length === 2 && i + maxCharsPerLine < clean.length) {
+          chunk = `${chunk.slice(0, maxCharsPerLine - 1)}…`;
+        }
+        lines.push(chunk);
+      }
+      return lines;
+    }
+
+    const words = clean.split(/\s+/);
+    let current = "";
+    for (const word of words) {
+      const candidate = current ? `${current} ${word}` : word;
+      if (candidate.length <= maxCharsPerLine) {
+        current = candidate;
+      } else {
+        if (current) lines.push(current);
+        current = word.slice(0, maxCharsPerLine);
+        if (lines.length >= 2) break;
+      }
+    }
+    if (current && lines.length < 3) lines.push(current);
+    return lines.length ? lines : [clean.slice(0, maxCharsPerLine)];
+  }
+
+  function buildWorkFallbackSvgDataUri(work) {
+    const palettes = [
+      ["#141b38", "#2d3b9e", "#8b2252"],
+      ["#1b1430", "#4c2c85", "#b8326a"],
+      ["#0f2433", "#1d5472", "#3b49df"],
+      ["#24162b", "#642654", "#c81e64"],
+      ["#13222e", "#1e4b52", "#2b36c4"]
+    ];
+    const title = pickBi(work?.titleZh, work?.titleEn) || "Untitled";
+    const role = pickBi(work?.roleZh, work?.roleEn);
+    const genre = pickBi(work?.genreZh, work?.genreEn) || (work?.type === "tv" ? t("typeTv") : t("typeFilm"));
+    const yearStr = work?.year ? String(work.year) : "ARCHIVE";
+    let hash = 0;
+    for (let i = 0; i < title.length; i++) {
+      hash = (hash * 31 + title.charCodeAt(i)) >>> 0;
+    }
+    const [c0, c1, c2] = palettes[hash % palettes.length];
+    const lines = wrapPosterTitleLines(title);
+    const fontSize = lines.some((l) => l.length > 10) ? 34 : 42;
+    const startY = lines.length === 1 ? 306 : lines.length === 2 ? 282 : 262;
+    const titleTspans = lines
+      .map(
+        (line, idx) =>
+          `<text x="200" y="${startY + idx * (fontSize + 14)}" text-anchor="middle" fill="#ffffff" font-family="Georgia,'Noto Serif SC',serif" font-size="${fontSize}" font-weight="700" letter-spacing="1">${escapeSvgText(line)}</text>`
+      )
+      .join("");
+
+    const eyebrow = escapeSvgText(`${yearStr}  ·  ${genre.toUpperCase()}`);
+    const roleLine = role
+      ? `<text x="200" y="492" text-anchor="middle" fill="rgba(255,255,255,0.82)" font-family="'Plus Jakarta Sans','Noto Sans SC',sans-serif" font-size="18" font-weight="500">${escapeSvgText(`${t("rolePrefix")}${role.slice(0, 18)}`)}</text>`
+      : "";
+
+    const svg =
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 533">` +
+      `<defs>` +
+      `<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">` +
+      `<stop offset="0%" stop-color="${c0}"/><stop offset="56%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/>` +
+      `</linearGradient>` +
+      `<radialGradient id="glow" cx="80%" cy="18%" r="65%">` +
+      `<stop offset="0%" stop-color="rgba(255,255,255,0.18)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/>` +
+      `</radialGradient>` +
+      `</defs>` +
+      `<rect width="400" height="533" fill="url(#bg)"/>` +
+      `<rect width="400" height="533" fill="url(#glow)"/>` +
+      `<rect x="22" y="22" width="356" height="489" rx="14" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.5"/>` +
+      `<line x1="120" y1="112" x2="280" y2="112" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>` +
+      `<text x="200" y="88" text-anchor="middle" fill="rgba(255,255,255,0.78)" font-family="'Plus Jakarta Sans','Noto Sans SC',sans-serif" font-size="14" font-weight="700" letter-spacing="2.5">${eyebrow}</text>` +
+      titleTspans +
+      `<line x1="150" y1="452" x2="250" y2="452" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>` +
+      roleLine +
       `</svg>`;
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   }
@@ -298,6 +396,20 @@
     imgEl.alt = altText || "";
     imgEl.referrerPolicy = "no-referrer";
     imgEl.dataset.fallbackApplied = "false";
+    imgEl.onerror = () => {
+      if (imgEl.dataset.fallbackApplied === "true") return;
+      imgEl.dataset.fallbackApplied = "true";
+      imgEl.src = fallbackUri;
+    };
+    imgEl.src = cleanUrl || fallbackUri;
+  }
+
+  function applySafeWorkImage(imgEl, work, altText) {
+    const fallbackUri = buildWorkFallbackSvgDataUri(work);
+    const cleanUrl = window.StarArchiveAPI.sanitizeUrl(work?.poster || "");
+    imgEl.alt = altText || "";
+    imgEl.referrerPolicy = "no-referrer";
+    imgEl.dataset.fallbackApplied = cleanUrl ? "false" : "true";
     imgEl.onerror = () => {
       if (imgEl.dataset.fallbackApplied === "true") return;
       imgEl.dataset.fallbackApplied = "true";
@@ -811,7 +923,7 @@
       const tags = (state.lang === "en" ? work.tagsEn : work.tagsZh) || [];
 
       const img = el("img", { width: "600", height: "800", loading: "lazy", decoding: "async" });
-      applySafeImage(img, work.poster, title, title);
+      applySafeWorkImage(img, work, title);
 
       const mediaChildren = [img];
       if (typeof work.rating === "number") {
@@ -1128,8 +1240,8 @@
     const synopsis = pickBi(work.synopsisZh || work.summaryZh, work.synopsisEn || work.summaryEn);
     const tags = (state.lang === "en" ? work.tagsEn : work.tagsZh) || [];
 
-    const posterImg = el("img", { width: "400", height: "600" });
-    applySafeImage(posterImg, work.poster, title, title);
+    const posterImg = el("img", { width: "400", height: "533" });
+    applySafeWorkImage(posterImg, work, title);
 
     const badges = [];
     if (work.year) badges.push(el("span", { className: "badge", textContent: String(work.year) }));
