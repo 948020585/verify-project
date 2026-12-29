@@ -10,45 +10,141 @@
     <link rel="stylesheet" href="./assets/style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content" data-i18n="skipToMain">跳至主要内容</a>
+
     <header class="topbar">
       <div class="site-wrap topbar-inner">
         <a class="brand" href="./index.html">LIU YIFEI ARCHIVE</a>
-        <nav class="nav">
+        <nav class="nav" aria-label="主导航" data-aria-label-zh="主导航" data-aria-label-en="Primary navigation">
           <a href="./index.html" data-i18n="navHome">首页</a>
           <a href="./works.html" data-i18n="navWorks">作品</a>
           <a href="./analysis.html" data-i18n="navAnalysis">人物分析</a>
-          <a class="active" href="./gallery.html" data-i18n="navGallery">作品截图</a>
+          <a class="active" aria-current="page" href="./gallery.html" data-i18n="navGallery">作品截图</a>
         </nav>
-        <button id="lang-switch" class="lang-switch" type="button">EN</button>
+        <button
+          id="lang-switch"
+          class="lang-switch"
+          type="button"
+          aria-pressed="false"
+          aria-label="切换到英文"
+          data-aria-label-zh="切换到英文"
+          data-aria-label-en="Switch to Chinese"
+        >EN</button>
       </div>
     </header>
 
-    <main class="site-wrap">
-      <section class="section" style="margin-top: 56px">
+    <main id="main-content" class="site-wrap" tabindex="-1">
+      <section class="section page-header">
         <span class="kicker" data-zh="作品截图" data-en="Visual Gallery">作品截图</span>
-        <h2 data-zh="公开宣传图集" data-en="Public Promotional Stills">公开宣传图集</h2>
+        <h1 class="page-title" data-zh="公开宣传图集" data-en="Public Promotional Stills">公开宣传图集</h1>
         <p
           class="lead"
-          data-zh="以下图集选用可公开访问的影视条目海报缩略图，作为作品视觉索引。点击可进入作品页查看完整信息与外链。"
-          data-en="This gallery uses publicly accessible promotional thumbnails as a visual index. Open the Works page for full details and external references."
+          data-zh="以下图集选用可公开访问的影视条目海报缩略图，支持按类别或作品筛选。点击任意图片可开启全屏灯箱预览，支持方向键（← / →）与 Esc 键操控。"
+          data-en="This gallery compiles publicly accessible promotional posters with category and work filters. Click any image to open the full-size lightbox with Left/Right arrow and Escape keyboard navigation."
         >
-          以下图集选用可公开访问的影视条目海报缩略图，作为作品视觉索引。点击可进入作品页查看完整信息与外链。
+          以下图集选用可公开访问的影视条目海报缩略图，支持按类别或作品筛选。点击任意图片可开启全屏灯箱预览，支持方向键（← / →）与 Esc 键操控。
         </p>
       </section>
 
-      <section class="section" style="margin-top: 16px">
+      <section class="section" style="margin-top: 16px" aria-label="图集筛选与展示" data-aria-label-zh="图集筛选与展示" data-aria-label-en="Gallery filters and grid">
+        <div class="controls-bar gallery-controls">
+          <div id="gallery-filter" class="filter-pills" role="group" aria-label="按作品类别筛选图集" data-aria-label-zh="按作品类别筛选图集" data-aria-label-en="Filter gallery by category"></div>
+
+          <div class="sort-field">
+            <label for="gallery-work-select" class="sort-label" data-i18n="galleryWorkFilterLabel">按作品</label>
+            <select id="gallery-work-select" class="control-select"></select>
+          </div>
+        </div>
+
+        <p id="gallery-count" class="results-count" aria-live="polite"></p>
         <div id="gallery-grid" class="gallery-grid"></div>
       </section>
+    </main>
 
-      <section class="footer-note">
+    <div
+      id="gallery-lightbox"
+      class="modal-backdrop lightbox-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+      hidden
+    >
+      <div class="modal-dialog lightbox-dialog">
+        <div class="lightbox-header">
+          <span id="lightbox-counter" class="lightbox-counter">1 / 1</span>
+          <button
+            id="lightbox-close"
+            class="modal-close"
+            type="button"
+            aria-label="关闭图片预览"
+            data-aria-label-zh="关闭图片预览"
+            data-aria-label-en="Close image preview"
+          >&times;</button>
+        </div>
+
+        <div class="lightbox-stage">
+          <button
+            id="lightbox-prev"
+            class="lightbox-nav lightbox-prev"
+            type="button"
+            aria-label="上一张图片"
+            data-aria-label-zh="上一张图片"
+            data-aria-label-en="Previous image"
+          >&#8249;</button>
+
+          <figure class="lightbox-figure">
+            <div class="lightbox-media">
+              <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+            </div>
+            <figcaption class="lightbox-caption">
+              <h2 id="lightbox-title" class="lightbox-title"></h2>
+              <p id="lightbox-meta" class="lightbox-meta"></p>
+              <p id="lightbox-desc" class="lightbox-desc"></p>
+              <div id="lightbox-links" class="link-row"></div>
+            </figcaption>
+          </figure>
+
+          <button
+            id="lightbox-next"
+            class="lightbox-nav lightbox-next"
+            type="button"
+            aria-label="下一张图片"
+            data-aria-label-zh="下一张图片"
+            data-aria-label-en="Next image"
+          >&#8250;</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-wrap footer-inner">
+        <div class="footer-top">
+          <div>
+            <p class="footer-brand">LIU YIFEI ARCHIVE</p>
+            <p
+              class="footer-tagline"
+              data-zh="非商业双语影视生涯公开资料档案库"
+              data-en="Non-commercial bilingual filmography & career public archive"
+            >
+              非商业双语影视生涯公开资料档案库
+            </p>
+          </div>
+          <nav class="footer-nav" aria-label="页脚导航" data-aria-label-zh="页脚导航" data-aria-label-en="Footer navigation">
+            <a href="./index.html" data-i18n="navHome">首页</a>
+            <a href="./works.html" data-i18n="navWorks">作品</a>
+            <a href="./analysis.html" data-i18n="navAnalysis">人物分析</a>
+            <a href="./gallery.html" data-i18n="navGallery">作品截图</a>
+          </nav>
+        </div>
         <p
+          class="footer-disclaimer"
           data-zh="版权说明：本站不存储原创影视素材，仅引用公开页面缩略图用于目录展示。若权利方提出异议，可立即移除。"
           data-en="Copyright note: this site does not host original film footage; it references public-page thumbnails for catalog display only."
         >
           版权说明：本站不存储原创影视素材，仅引用公开页面缩略图用于目录展示。若权利方提出异议，可立即移除。
         </p>
-      </section>
-    </main>
+      </div>
+    </footer>
 
     <script src="./assets/works-data.js"></script>
     <script src="./assets/app.js"></script>
