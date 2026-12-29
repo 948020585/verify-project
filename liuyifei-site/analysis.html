@@ -6,7 +6,10 @@
     <title>Analysis | 人物分析</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./assets/style.css" />
   </head>
   <body>
@@ -14,39 +17,49 @@
 
     <header class="topbar">
       <div class="site-wrap topbar-inner">
-        <a class="brand" href="./index.html">LIU YIFEI ARCHIVE</a>
+        <a class="brand" href="./index.html">
+          <span class="brand-main">LIU YIFEI</span>
+          <span class="brand-sub">ARCHIVE</span>
+        </a>
         <nav class="nav" aria-label="主导航" data-aria-label-zh="主导航" data-aria-label-en="Primary navigation">
           <a href="./index.html" data-i18n="navHome">首页</a>
           <a href="./works.html" data-i18n="navWorks">作品</a>
           <a class="active" aria-current="page" href="./analysis.html" data-i18n="navAnalysis">人物分析</a>
           <a href="./gallery.html" data-i18n="navGallery">作品截图</a>
         </nav>
-        <button
-          id="lang-switch"
-          class="lang-switch"
-          type="button"
-          aria-pressed="false"
-          aria-label="切换到英文"
-          data-aria-label-zh="切换到英文"
-          data-aria-label-en="Switch to Chinese"
-        >EN</button>
+        <div class="topbar-actions">
+          <span class="freshness-pill" data-zh="更新于 2026年12月" data-en="Updated Dec 2026">更新于 2026年12月</span>
+          <button
+            id="lang-switch"
+            class="lang-switch"
+            type="button"
+            aria-pressed="false"
+            aria-label="切换到英文"
+            data-aria-label-zh="切换到英文"
+            data-aria-label-en="Switch to Chinese"
+          >EN</button>
+        </div>
       </div>
     </header>
 
     <main id="main-content" class="site-wrap" tabindex="-1">
       <section class="section page-header">
-        <span class="kicker" data-zh="人物分析" data-en="Profile Analysis">人物分析</span>
+        <div class="kicker-row">
+          <span class="kicker" data-zh="人物分析 · 2003–2026" data-en="Career Analytics · 2003–2026">人物分析 · 2003–2026</span>
+          <span class="updated-badge" data-zh="最近更新：2026年12月" data-en="Last Updated: Dec 2026">最近更新：2026年12月</span>
+        </div>
         <h1 class="page-title" data-zh="表演路径与角色结构" data-en="Performance Path & Role Structure">表演路径与角色结构</h1>
         <p
           class="lead"
-          data-zh="以下内容是基于公开作品信息的观察性分析与动态数据统计，聚焦角色类型、年代分布、题材变化与阶段性转向。"
-          data-en="Observation-based analysis and dynamic statistics built from public filmography data, focusing on role types, decade distribution, genre shifts, and phase transitions."
+          data-zh="以下内容基于截至 2026 年 12 月的公开作品与权威奖项数据实时聚合生成，聚焦角色类型、年代分布、题材变化与 2025 颁奖季里程碑。"
+          data-en="Observation-based analysis and dynamic statistics built from public filmography and awards records updated through December 2026, focusing on role types, decade distribution, genre shifts, and awards-season milestones."
         >
-          以下内容是基于公开作品信息的观察性分析与动态数据统计，聚焦角色类型、年代分布、题材变化与阶段性转向。
+          以下内容基于截至 2026 年 12 月的公开作品与权威奖项数据实时聚合生成，聚焦角色类型、年代分布、题材变化与 2025 颁奖季里程碑。
         </p>
       </section>
 
-      <section id="data-overview" class="section">
+      <section id="data-overview" class="section section-tight">
+        <span class="section-eyebrow" data-zh="ANALYTICS" data-en="ANALYTICS">ANALYTICS</span>
         <h2 data-zh="多维作品统计" data-en="Multi-Dimensional Archive Statistics">多维作品统计</h2>
         <p
           class="lead"
@@ -58,7 +71,7 @@
 
         <div id="analysis-kpis" class="kpi-grid"></div>
 
-        <div class="analysis-layout" style="margin-top: 16px">
+        <div class="analysis-layout">
           <article class="analysis-block chart-block">
             <h3 data-zh="年代与媒介分布" data-en="Decade & Medium Distribution">年代与媒介分布</h3>
             <div id="decade-chart" class="metric-list"></div>
@@ -72,13 +85,14 @@
       </section>
 
       <section id="career-timeline" class="section">
+        <span class="section-eyebrow" data-zh="CAREER ERAS" data-en="CAREER ERAS">CAREER ERAS</span>
         <h2 data-zh="交互式阶段时间线" data-en="Interactive Career Timeline">交互式阶段时间线</h2>
         <p
           class="lead"
-          data-zh="点击或切换不同演艺阶段，展开查看该时期的关键词、角色策略及对应的代表作品列表。"
-          data-en="Select or expand any career stage below to inspect its core themes, stylistic shifts, and matching works from the archive."
+          data-zh="点击或切换不同演艺阶段（2003–2026），展开查看该时期的关键词、角色策略及对应的代表作品列表。"
+          data-en="Select any career stage from 2003 through 2026 to inspect its core themes, stylistic shifts, and matching works from the archive."
         >
-          点击或切换不同演艺阶段，展开查看该时期的关键词、角色策略及对应的代表作品列表。
+          点击或切换不同演艺阶段（2003–2026），展开查看该时期的关键词、角色策略及对应的代表作品列表。
         </p>
 
         <div id="era-selector" class="era-selector" role="group" aria-label="选择职业阶段" data-aria-label-zh="选择职业阶段" data-aria-label-en="Select career era"></div>
@@ -86,23 +100,24 @@
       </section>
 
       <section id="awards-visual" class="section">
+        <span class="section-eyebrow" data-zh="RATINGS & HONORS" data-en="RATINGS & HONORS">RATINGS & HONORS</span>
         <h2 data-zh="评分与奖项可视化" data-en="Ratings & Awards Visuals">评分与奖项可视化</h2>
         <p
           class="lead"
-          data-zh="评分为公开站点抓取时的快照数据；奖项节点按公开资料整理。"
-          data-en="Ratings are snapshot values from public pages, while award milestones are curated from public records."
+          data-zh="评分为公开站点快照数据；奖项节点按公开权威资料整理，已收录 2025 年总台盛典、导演大会与第30届白玉兰奖提名等最新里程碑。"
+          data-en="Ratings reflect public snapshot values, while award milestones are curated from verified public records including 2025 CMG, Directors Congress, and 30th Magnolia honors."
         >
-          评分为公开站点抓取时的快照数据；奖项节点按公开资料整理。
+          评分为公开站点快照数据；奖项节点按公开权威资料整理，已收录 2025 年总台盛典、导演大会与第30届白玉兰奖提名等最新里程碑。
         </p>
 
-        <div class="analysis-layout" style="margin-top: 16px">
+        <div class="analysis-layout">
           <article class="analysis-block chart-block">
             <h3 data-zh="作品评分快照" data-en="Rating Snapshot">作品评分快照</h3>
             <div id="rating-bars" class="metric-list"></div>
           </article>
 
           <article class="analysis-block chart-block">
-            <h3 data-zh="奖项里程碑" data-en="Award Milestones">奖项里程碑</h3>
+            <h3 data-zh="奖项里程碑（2013–2025）" data-en="Award Milestones (2013–2025)">奖项里程碑（2013–2025）</h3>
             <div id="awards-timeline" class="mini-timeline"></div>
           </article>
         </div>
@@ -116,10 +131,10 @@
             <p class="footer-brand">LIU YIFEI ARCHIVE</p>
             <p
               class="footer-tagline"
-              data-zh="非商业双语影视生涯公开资料档案库"
-              data-en="Non-commercial bilingual filmography & career public archive"
+              data-zh="非商业双语影视生涯公开资料档案库 · 最近更新：2026年12月"
+              data-en="Non-commercial bilingual filmography & career public archive · Last Updated: Dec 2026"
             >
-              非商业双语影视生涯公开资料档案库
+              非商业双语影视生涯公开资料档案库 · 最近更新：2026年12月
             </p>
           </div>
           <nav class="footer-nav" aria-label="页脚导航" data-aria-label-zh="页脚导航" data-aria-label-en="Footer navigation">
@@ -131,10 +146,10 @@
         </div>
         <p
           class="footer-disclaimer"
-          data-zh="说明：本页统计图表与阶段时间线均由公开作品数据实时驱动，随中英文切换自动更新。本站为非商业学习与资料归档展示。"
-          data-en="Note: Charts and timeline modules on this page are driven dynamically by public filmography data and update seamlessly across Chinese and English."
+          data-zh="说明：本页统计图表与阶段时间线均由公开作品及奖项数据实时驱动，随中英文切换自动更新。本站为非商业学习与资料归档展示。"
+          data-en="Note: Charts and timeline modules on this page are driven dynamically by public filmography and awards data and update seamlessly across Chinese and English."
         >
-          说明：本页统计图表与阶段时间线均由公开作品数据实时驱动，随中英文切换自动更新。本站为非商业学习与资料归档展示。
+          说明：本页统计图表与阶段时间线均由公开作品及奖项数据实时驱动，随中英文切换自动更新。本站为非商业学习与资料归档展示。
         </p>
       </div>
     </footer>

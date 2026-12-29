@@ -6,7 +6,10 @@
     <title>Works | 刘亦菲作品库</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./assets/style.css" />
   </head>
   <body>
@@ -14,39 +17,48 @@
 
     <header class="topbar">
       <div class="site-wrap topbar-inner">
-        <a class="brand" href="./index.html">LIU YIFEI ARCHIVE</a>
+        <a class="brand" href="./index.html">
+          <span class="brand-main">LIU YIFEI</span>
+          <span class="brand-sub">ARCHIVE</span>
+        </a>
         <nav class="nav" aria-label="主导航" data-aria-label-zh="主导航" data-aria-label-en="Primary navigation">
           <a href="./index.html" data-i18n="navHome">首页</a>
           <a class="active" aria-current="page" href="./works.html" data-i18n="navWorks">作品</a>
           <a href="./analysis.html" data-i18n="navAnalysis">人物分析</a>
           <a href="./gallery.html" data-i18n="navGallery">作品截图</a>
         </nav>
-        <button
-          id="lang-switch"
-          class="lang-switch"
-          type="button"
-          aria-pressed="false"
-          aria-label="切换到英文"
-          data-aria-label-zh="切换到英文"
-          data-aria-label-en="Switch to Chinese"
-        >EN</button>
+        <div class="topbar-actions">
+          <span class="freshness-pill" data-zh="更新于 2026年12月" data-en="Updated Dec 2026">更新于 2026年12月</span>
+          <button
+            id="lang-switch"
+            class="lang-switch"
+            type="button"
+            aria-pressed="false"
+            aria-label="切换到英文"
+            data-aria-label-zh="切换到英文"
+            data-aria-label-en="Switch to Chinese"
+          >EN</button>
+        </div>
       </div>
     </header>
 
     <main id="main-content" class="site-wrap" tabindex="-1">
       <section class="section page-header">
-        <span class="kicker" data-zh="作品简介" data-en="Works Overview">作品简介</span>
+        <div class="kicker-row">
+          <span class="kicker" data-zh="作品库 · 2003–2026 档案" data-en="Filmography · 2003–2026 Archive">作品库 · 2003–2026 档案</span>
+          <span class="updated-badge" data-zh="最近更新：2026年12月" data-en="Last Updated: Dec 2026">最近更新：2026年12月</span>
+        </div>
         <h1 class="page-title" data-zh="影视作品全览" data-en="Filmography at a Glance">影视作品全览</h1>
         <p
           class="lead"
-          data-zh="支持中英文关键词搜索、分类筛选与多维排序。点击任意作品卡片可打开详情弹窗，查看完整剧情、角色标签、亮点与评分数据。"
-          data-en="Search across Chinese and English titles, roles, tags, or highlights, combine category filters and sorting, and click any card to open full details."
+          data-zh="支持中英文关键词搜索、媒介分类、年代筛选与多维排序。全站采用高清海报，点击任意卡片即可展开完整剧情、角色标签、奖项看点与评分快照。"
+          data-en="Search across Chinese and English titles, roles, tags, or highlights, combine category, decade, and sorting controls, and click any card for full details."
         >
-          支持中英文关键词搜索、分类筛选与多维排序。点击任意作品卡片可打开详情弹窗，查看完整剧情、角色标签、亮点与评分数据。
+          支持中英文关键词搜索、媒介分类、年代筛选与多维排序。全站采用高清海报，点击任意卡片即可展开完整剧情、角色标签、奖项看点与评分快照。
         </p>
       </section>
 
-      <section class="section" style="margin-top: 18px" aria-label="作品筛选与列表" data-aria-label-zh="作品筛选与列表" data-aria-label-en="Works filter and catalog">
+      <section class="section section-tight" aria-label="作品筛选与列表" data-aria-label-zh="作品筛选与列表" data-aria-label-en="Works filter and catalog">
         <div class="controls-bar">
           <div class="search-field">
             <label for="works-search" class="sr-only" data-i18n="searchLabel">搜索作品</label>
@@ -54,9 +66,9 @@
               id="works-search"
               class="control-input"
               type="search"
-              placeholder="搜索片名、角色、标签或亮点（支持中/英文）…"
-              data-placeholder-zh="搜索片名、角色、标签或亮点（支持中/英文）…"
-              data-placeholder-en="Search title, role, tags, or highlights (zh/en)…"
+              placeholder="搜索片名、角色、标签、年份或奖项（支持中/英文）…"
+              data-placeholder-zh="搜索片名、角色、标签、年份或奖项（支持中/英文）…"
+              data-placeholder-en="Search title, role, tags, year, or awards (zh/en)…"
               autocomplete="off"
             />
             <button
@@ -72,6 +84,16 @@
 
           <div class="controls-group">
             <div id="works-filter" class="filter-pills" role="group" aria-label="按类别筛选" data-aria-label-zh="按类别筛选" data-aria-label-en="Filter by category"></div>
+
+            <div class="sort-field">
+              <label for="works-decade" class="sort-label" data-i18n="decadeFilterLabel">年代</label>
+              <select id="works-decade" class="control-select">
+                <option value="all" data-i18n="decadeAll">全部年代</option>
+                <option value="2020s">2020s</option>
+                <option value="2010s">2010s</option>
+                <option value="2000s">2000s</option>
+              </select>
+            </div>
 
             <div class="sort-field">
               <label for="works-sort" class="sort-label" data-i18n="sortLabel">排序</label>
@@ -118,10 +140,10 @@
             <p class="footer-brand">LIU YIFEI ARCHIVE</p>
             <p
               class="footer-tagline"
-              data-zh="非商业双语影视生涯公开资料档案库"
-              data-en="Non-commercial bilingual filmography & career public archive"
+              data-zh="非商业双语影视生涯公开资料档案库 · 最近更新：2026年12月"
+              data-en="Non-commercial bilingual filmography & career public archive · Last Updated: Dec 2026"
             >
-              非商业双语影视生涯公开资料档案库
+              非商业双语影视生涯公开资料档案库 · 最近更新：2026年12月
             </p>
           </div>
           <nav class="footer-nav" aria-label="页脚导航" data-aria-label-zh="页脚导航" data-aria-label-en="Footer navigation">
@@ -133,10 +155,10 @@
         </div>
         <p
           class="footer-disclaimer"
-          data-zh="提示与声明：若个别外链在你的网络环境打不开，可优先使用同卡片内的其他来源链接（Wiki / IMDb / 豆瓣）。本站为非商业性质的公开资料整理，图片版权归原权利方所有。"
+          data-zh="提示与声明：若个别外链在你的网络环境打不开，可优先使用同卡片内的其他来源链接（Wiki / IMDb / 豆瓣）。本站为非商业性质的公开资料整理，高清海报版权归原权利方所有。"
           data-en="Note & Disclaimer: If one external source is unavailable in your network, try the alternative links on the same card (Wiki / IMDb / Douban). This is a non-commercial public archive."
         >
-          提示与声明：若个别外链在你的网络环境打不开，可优先使用同卡片内的其他来源链接（Wiki / IMDb / 豆瓣）。本站为非商业性质的公开资料整理，图片版权归原权利方所有。
+          提示与声明：若个别外链在你的网络环境打不开，可优先使用同卡片内的其他来源链接（Wiki / IMDb / 豆瓣）。本站为非商业性质的公开资料整理，高清海报版权归原权利方所有。
         </p>
       </div>
     </footer>

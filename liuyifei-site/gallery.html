@@ -6,7 +6,10 @@
     <title>Screenshots | 作品截图</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./assets/style.css" />
   </head>
   <body>
@@ -14,39 +17,48 @@
 
     <header class="topbar">
       <div class="site-wrap topbar-inner">
-        <a class="brand" href="./index.html">LIU YIFEI ARCHIVE</a>
+        <a class="brand" href="./index.html">
+          <span class="brand-main">LIU YIFEI</span>
+          <span class="brand-sub">ARCHIVE</span>
+        </a>
         <nav class="nav" aria-label="主导航" data-aria-label-zh="主导航" data-aria-label-en="Primary navigation">
           <a href="./index.html" data-i18n="navHome">首页</a>
           <a href="./works.html" data-i18n="navWorks">作品</a>
           <a href="./analysis.html" data-i18n="navAnalysis">人物分析</a>
           <a class="active" aria-current="page" href="./gallery.html" data-i18n="navGallery">作品截图</a>
         </nav>
-        <button
-          id="lang-switch"
-          class="lang-switch"
-          type="button"
-          aria-pressed="false"
-          aria-label="切换到英文"
-          data-aria-label-zh="切换到英文"
-          data-aria-label-en="Switch to Chinese"
-        >EN</button>
+        <div class="topbar-actions">
+          <span class="freshness-pill" data-zh="更新于 2026年12月" data-en="Updated Dec 2026">更新于 2026年12月</span>
+          <button
+            id="lang-switch"
+            class="lang-switch"
+            type="button"
+            aria-pressed="false"
+            aria-label="切换到英文"
+            data-aria-label-zh="切换到英文"
+            data-aria-label-en="Switch to Chinese"
+          >EN</button>
+        </div>
       </div>
     </header>
 
     <main id="main-content" class="site-wrap" tabindex="-1">
       <section class="section page-header">
-        <span class="kicker" data-zh="作品截图" data-en="Visual Gallery">作品截图</span>
-        <h1 class="page-title" data-zh="公开宣传图集" data-en="Public Promotional Stills">公开宣传图集</h1>
+        <div class="kicker-row">
+          <span class="kicker" data-zh="高清画廊 · 2003–2026" data-en="High-Res Gallery · 2003–2026">高清画廊 · 2003–2026</span>
+          <span class="updated-badge" data-zh="最近更新：2026年12月" data-en="Last Updated: Dec 2026">最近更新：2026年12月</span>
+        </div>
+        <h1 class="page-title" data-zh="高清公开宣传图集" data-en="High-Resolution Promotional Archive">高清公开宣传图集</h1>
         <p
           class="lead"
-          data-zh="以下图集选用可公开访问的影视条目海报缩略图，支持按类别或作品筛选。点击任意图片可开启全屏灯箱预览，支持方向键（← / →）与 Esc 键操控。"
-          data-en="This gallery compiles publicly accessible promotional posters with category and work filters. Click any image to open the full-size lightbox with Left/Right arrow and Escape keyboard navigation."
+          data-zh="全站升级为 800px–1000px 高清竖版电影与剧集海报，按原画幅比例完整呈现构图。点击任意作品可开启影院级全屏灯箱，支持方向键（← / →）与 Esc 键操控。"
+          data-en="Upgraded to crisp 800px–1000px portrait posters framed in true poster proportions. Filter by medium or title, and click any frame to launch the cinema lightbox with Left/Right arrow and Escape controls."
         >
-          以下图集选用可公开访问的影视条目海报缩略图，支持按类别或作品筛选。点击任意图片可开启全屏灯箱预览，支持方向键（← / →）与 Esc 键操控。
+          全站升级为 800px–1000px 高清竖版电影与剧集海报，按原画幅比例完整呈现构图。点击任意作品可开启影院级全屏灯箱，支持方向键（← / →）与 Esc 键操控。
         </p>
       </section>
 
-      <section class="section" style="margin-top: 16px" aria-label="图集筛选与展示" data-aria-label-zh="图集筛选与展示" data-aria-label-en="Gallery filters and grid">
+      <section class="section section-tight" aria-label="图集筛选与展示" data-aria-label-zh="图集筛选与展示" data-aria-label-en="Gallery filters and grid">
         <div class="controls-bar gallery-controls">
           <div id="gallery-filter" class="filter-pills" role="group" aria-label="按作品类别筛选图集" data-aria-label-zh="按作品类别筛选图集" data-aria-label-en="Filter gallery by category"></div>
 
@@ -123,10 +135,10 @@
             <p class="footer-brand">LIU YIFEI ARCHIVE</p>
             <p
               class="footer-tagline"
-              data-zh="非商业双语影视生涯公开资料档案库"
-              data-en="Non-commercial bilingual filmography & career public archive"
+              data-zh="非商业双语影视生涯公开资料档案库 · 最近更新：2026年12月"
+              data-en="Non-commercial bilingual filmography & career public archive · Last Updated: Dec 2026"
             >
-              非商业双语影视生涯公开资料档案库
+              非商业双语影视生涯公开资料档案库 · 最近更新：2026年12月
             </p>
           </div>
           <nav class="footer-nav" aria-label="页脚导航" data-aria-label-zh="页脚导航" data-aria-label-en="Footer navigation">
@@ -138,10 +150,10 @@
         </div>
         <p
           class="footer-disclaimer"
-          data-zh="版权说明：本站不存储原创影视素材，仅引用公开页面缩略图用于目录展示。若权利方提出异议，可立即移除。"
-          data-en="Copyright note: this site does not host original film footage; it references public-page thumbnails for catalog display only."
+          data-zh="版权说明：本站不存储原创影视素材，仅引用公开影视数据库高清海报用于目录展示。若权利方提出异议，可立即移除。"
+          data-en="Copyright note: this site does not host original film footage; it references public cinema catalog posters for archival display only."
         >
-          版权说明：本站不存储原创影视素材，仅引用公开页面缩略图用于目录展示。若权利方提出异议，可立即移除。
+          版权说明：本站不存储原创影视素材，仅引用公开影视数据库高清海报用于目录展示。若权利方提出异议，可立即移除。
         </p>
       </div>
     </footer>

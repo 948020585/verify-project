@@ -6,7 +6,10 @@
     <title>Liu Yifei Archive | 刘亦菲人物站</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./assets/style.css" />
   </head>
   <body>
@@ -14,84 +17,125 @@
 
     <header class="topbar">
       <div class="site-wrap topbar-inner">
-        <a class="brand" href="./index.html">LIU YIFEI ARCHIVE</a>
+        <a class="brand" href="./index.html">
+          <span class="brand-main">LIU YIFEI</span>
+          <span class="brand-sub">ARCHIVE</span>
+        </a>
         <nav class="nav" aria-label="主导航" data-aria-label-zh="主导航" data-aria-label-en="Primary navigation">
           <a class="active" aria-current="page" href="./index.html" data-i18n="navHome">首页</a>
           <a href="./works.html" data-i18n="navWorks">作品</a>
           <a href="./analysis.html" data-i18n="navAnalysis">人物分析</a>
           <a href="./gallery.html" data-i18n="navGallery">作品截图</a>
         </nav>
-        <button
-          id="lang-switch"
-          class="lang-switch"
-          type="button"
-          aria-pressed="false"
-          aria-label="切换到英文"
-          data-aria-label-zh="切换到英文"
-          data-aria-label-en="Switch to Chinese"
-        >EN</button>
+        <div class="topbar-actions">
+          <span class="freshness-pill" data-zh="更新于 2026年12月" data-en="Updated Dec 2026">更新于 2026年12月</span>
+          <button
+            id="lang-switch"
+            class="lang-switch"
+            type="button"
+            aria-pressed="false"
+            aria-label="切换到英文"
+            data-aria-label-zh="切换到英文"
+            data-aria-label-en="Switch to Chinese"
+          >EN</button>
+        </div>
       </div>
     </header>
 
     <main id="main-content" class="site-wrap" tabindex="-1">
       <section class="hero reveal" data-reveal>
-        <div class="hero-copy" data-parallax="0.18">
-          <span class="kicker" data-zh="影视生涯档案 · 2003–2024" data-en="Career Archive · 2003–2024">影视生涯档案 · 2003–2024</span>
+        <div class="hero-copy" data-parallax="0.14">
+          <div class="kicker-row">
+            <span class="kicker" data-zh="影视生涯档案 · 2003–2026" data-en="Cinema Archive · 2003–2026">影视生涯档案 · 2003–2026</span>
+            <span class="updated-badge" data-zh="最近更新：2026年12月" data-en="Last Updated: Dec 2026">最近更新：2026年12月</span>
+          </div>
           <h1 data-zh="刘亦菲" data-en="Liu Yifei">刘亦菲</h1>
+          <p class="hero-roman" data-zh="CRYSTAL LIU · 华语银幕与国际视野的双重坐标" data-en="CRYSTAL LIU · CLASSICAL POISE TO CONTEMPORARY PRESTIGE">
+            CRYSTAL LIU · 华语银幕与国际视野的双重坐标
+          </p>
           <p
             class="hero-subtitle"
-            data-zh="从古典武侠到国际大银幕，再到当代女性成长叙事。本档案以公开资料为基础，系统梳理影视代表作、角色演进脉络、评分快照与阶段可视化。"
-            data-en="From classical wuxia epics to global cinema and contemporary female-growth dramas. This public archive maps key works, role evolution, rating snapshots, and career analytics."
+            data-zh="从古典武侠到国际大银幕，再到当代女性成长叙事与 2025 权威颁奖季肯定。本档案以公开资料为基础，系统梳理 2003–2026 影视代表作、角色演进脉络、评分快照与高清海报画廊。"
+            data-en="From classical wuxia epics to global studio cinema and acclaimed contemporary female-growth dramas through the 2025–2026 awards cycle. This curated public archive maps key works, role evolution, rating snapshots, and high-resolution posters."
           >
-            从古典武侠到国际大银幕，再到当代女性成长叙事。本档案以公开资料为基础，系统梳理影视代表作、角色演进脉络、评分快照与阶段可视化。
+            从古典武侠到国际大银幕，再到当代女性成长叙事与 2025 权威颁奖季肯定。本档案以公开资料为基础，系统梳理 2003–2026 影视代表作、角色演进脉络、评分快照与高清海报画廊。
           </p>
 
           <div class="hero-actions">
             <a class="btn-primary" href="./works.html" data-zh="浏览作品全览" data-en="Explore Filmography">浏览作品全览</a>
             <a class="btn-secondary" href="./analysis.html" data-zh="查看生涯分析" data-en="Career Analysis">查看生涯分析</a>
+            <a class="btn-ghost" href="#latest-updates" data-zh="2025–2026 动态 ↓" data-en="2025–2026 Updates ↓">2025–2026 动态 ↓</a>
           </div>
 
           <div id="hero-stats" class="hero-stats" aria-label="档案概览数据" data-aria-label-zh="档案概览数据" data-aria-label-en="Archive summary statistics"></div>
         </div>
 
-        <aside class="poster-card poster-focus reveal" data-reveal data-parallax="0.32">
+        <aside class="poster-card poster-focus reveal" data-reveal data-parallax="0.24">
           <div class="poster-frame">
-            <img src="https://upload.wikimedia.org/wikipedia/en/1/17/Mulan_%282020_film%29_poster.jpg" alt="《花木兰》(2020) 电影海报" data-alt-zh="《花木兰》(2020) 电影海报" data-alt-en="Mulan (2020) theatrical poster" referrerpolicy="no-referrer" />
-            <span class="poster-tag" data-zh="焦点作品" data-en="Spotlight">焦点作品</span>
+            <img
+              src="https://m.media-amazon.com/images/M/MV5BMGFlYWE5YTYtNzQ3Ni00ZDFhLTk3ZDItMTA4MGU0NmQyMWQ2XkEyXkFqcGc@._V1_QL85_UX1000_.jpg"
+              alt="《玫瑰的故事》(2024) 高清剧集海报"
+              data-alt-zh="《玫瑰的故事》(2024) 高清剧集海报"
+              data-alt-en="The Tale of Rose (2024) high-resolution drama poster"
+              referrerpolicy="no-referrer"
+            />
+            <span class="poster-tag" data-zh="2024–2025 颁奖季焦点" data-en="2024–2025 Spotlight">2024–2025 颁奖季焦点</span>
           </div>
           <div class="poster-info">
-            <p class="title" data-zh="国际阶段代表作" data-en="International Breakout">国际阶段代表作</p>
-            <p class="meta" data-zh="《花木兰》 (2020) · 饰演 花木兰" data-en="Mulan (2020) · as Hua Mulan">《花木兰》 (2020) · 饰演 花木兰</p>
+            <p class="poster-eyebrow" data-zh="第30届白玉兰最佳女主角提名 · 双料年度女演员" data-en="30th Magnolia Nominee · Dual Actress of the Year">
+              第30届白玉兰最佳女主角提名 · 双料年度女演员
+            </p>
+            <p class="title" data-zh="《玫瑰的故事》" data-en="The Tale of Rose">《玫瑰的故事》</p>
+            <p class="meta" data-zh="2024 播出 · 饰演 黄亦玫 · 2025 权威颁奖季代表作" data-en="2024 Series · as Huang Yimei · 2025 Awards-Season Standout">
+              2024 播出 · 饰演 黄亦玫 · 2025 权威颁奖季代表作
+            </p>
           </div>
         </aside>
       </section>
 
       <section class="section">
-        <h2 data-zh="人物简介" data-en="Profile">人物简介</h2>
-        <p
-          class="lead"
-          data-zh="刘亦菲（Crystal Liu），华语影视演员。早期以古装剧角色形成大众认知，后逐步扩展至商业电影、国际影展文艺片与现代题材剧集。"
-          data-en="Liu Yifei (Crystal Liu) is a Chinese-screen actress known for iconic early costume-drama roles and later expansion across commercial cinema, international festival films, and modern TV narratives."
-        >
-          刘亦菲（Crystal Liu），华语影视演员。早期以古装剧角色形成大众认知，后逐步扩展至商业电影、国际影展文艺片与现代题材剧集。
-        </p>
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow" data-zh="PROFILE" data-en="PROFILE">PROFILE</span>
+            <h2 data-zh="人物简介" data-en="Profile">人物简介</h2>
+            <p
+              class="lead"
+              data-zh="刘亦菲（Crystal Liu），华语影视演员。早期以古装剧角色形成大众认知，后逐步扩展至商业电影、国际影展文艺片与当代精品剧集。"
+              data-en="Liu Yifei (Crystal Liu) is a Chinese-screen actress known for iconic early costume-drama roles and later expansion across commercial cinema, international festival films, and prestige modern TV narratives."
+            >
+              刘亦菲（Crystal Liu），华语影视演员。早期以古装剧角色形成大众认知，后逐步扩展至商业电影、国际影展文艺片与当代精品剧集。
+            </p>
+          </div>
+        </div>
 
-        <div class="analysis-layout" style="margin-top: 16px">
-          <article class="analysis-block">
+        <div class="bento-grid">
+          <article class="analysis-block bento-card">
+            <span class="bento-num">01</span>
             <h3 data-zh="职业起点" data-en="Career Start">职业起点</h3>
-            <p data-zh="2002-2003年进入影视行业，随后连续出演多部高热度电视剧。" data-en="Entered screen acting in the early 2000s and quickly built visibility through hit TV dramas.">2002-2003年进入影视行业，随后连续出演多部高热度电视剧。</p>
+            <p data-zh="2002–2003 年进入影视行业，随后连续出演《金粉世家》《天龙八部》《仙剑奇侠传》《神雕侠侣》四部国民剧集。" data-en="Entered screen acting in 2002–2003 and built iconic visibility through four back-to-back hit television series.">
+              2002–2003 年进入影视行业，随后连续出演《金粉世家》《天龙八部》《仙剑奇侠传》《神雕侠侣》四部国民剧集。
+            </p>
           </article>
-          <article class="analysis-block">
+          <article class="analysis-block bento-card">
+            <span class="bento-num">02</span>
             <h3 data-zh="代表领域" data-en="Core Domains">代表领域</h3>
-            <p data-zh="古装剧、都市剧、商业电影并行，角色跨度覆盖青春、历史、现实题材。" data-en="Active across costume dramas, modern series, and commercial films with broad role range.">古装剧、都市剧、商业电影并行，角色跨度覆盖青春、历史、现实题材。</p>
+            <p data-zh="古装剧、都市剧、动作商业电影与国际文艺片并行，角色跨度覆盖武侠、历史、现实治愈与当代女性叙事。" data-en="Active across costume dramas, modern series, commercial action films, and festival arthouse with broad tonal range.">
+              古装剧、都市剧、动作商业电影与国际文艺片并行，角色跨度覆盖武侠、历史、现实治愈与当代女性叙事。
+            </p>
           </article>
-          <article class="analysis-block">
-            <h3 data-zh="关键节点" data-en="Milestone Node">关键节点</h3>
-            <p data-zh="《功夫之王》《花木兰》构成其国际曝光的重要节点。" data-en="The Forbidden Kingdom and Mulan marked major international visibility points.">《功夫之王》《花木兰》构成其国际曝光的重要节点。</p>
+          <article class="analysis-block bento-card">
+            <span class="bento-num">03</span>
+            <h3 data-zh="国际节点" data-en="Global Milestones">国际节点</h3>
+            <p data-zh="《功夫之王》《烽火芳菲》与迪士尼真人史诗《花木兰》构成其国际银幕与影展曝光的重要坐标。" data-en="The Forbidden Kingdom, The Chinese Widow, and Disney's live-action Mulan anchored her international visibility.">
+              《功夫之王》《烽火芳菲》与迪士尼真人史诗《花木兰》构成其国际银幕与影展曝光的重要坐标。
+            </p>
           </article>
-          <article class="analysis-block">
-            <h3 data-zh="近年方向" data-en="Recent Direction">近年方向</h3>
-            <p data-zh="回归剧集后，以《梦华录》《去有风的地方》《玫瑰的故事》强化女性成长叙事。" data-en="Recent TV projects emphasize layered female-growth narratives.">回归剧集后，以《梦华录》《去有风的地方》《玫瑰的故事》强化女性成长叙事。</p>
+          <article class="analysis-block bento-card">
+            <span class="bento-num">04</span>
+            <h3 data-zh="2022–2026 权威肯定" data-en="2022–2026 Acclaim">2022–2026 权威肯定</h3>
+            <p data-zh="回归剧集三连爆款后，凭《玫瑰的故事》在 2025 年接连斩获总台年度盛典、导演大会年度女演员并获白玉兰最佳女主角提名。" data-en="Following three prestige TV hits, The Tale of Rose swept 2025 Actress of the Year honors and earned a 30th Magnolia Best Actress nomination.">
+              回归剧集三连爆款后，凭《玫瑰的故事》在 2025 年接连斩获总台年度盛典、导演大会年度女演员并获白玉兰最佳女主角提名。
+            </p>
           </article>
         </div>
       </section>
@@ -99,30 +143,37 @@
       <section class="section">
         <div class="section-head">
           <div>
+            <span class="section-eyebrow" data-zh="SELECTED WORKS" data-en="SELECTED WORKS">SELECTED WORKS</span>
             <h2 data-zh="代表作品" data-en="Featured Works">代表作品</h2>
             <p
               class="lead"
-              data-zh="从古装经典到现代都市，再到国际商业电影，点击任意卡片可查看完整剧情简介、角色标签与评分快照。"
-              data-en="From iconic costume dramas to modern urban stories and global blockbusters. Click any card to view full synopsis, role tags, and rating snapshots."
+              data-zh="精选跨越古装武侠、国际大片与当代女性叙事的三部代表作。点击任意卡片可查看完整剧情简介、角色标签与评分快照。"
+              data-en="Three landmark titles spanning classical wuxia, global cinema, and contemporary female drama. Click any card for full synopsis, tags, and rating snapshots."
             >
-              从古装经典到现代都市，再到国际商业电影，点击任意卡片可查看完整剧情简介、角色标签与评分快照。
+              精选跨越古装武侠、国际大片与当代女性叙事的三部代表作。点击任意卡片可查看完整剧情简介、角色标签与评分快照。
             </p>
           </div>
-          <a class="section-link" href="./works.html" data-zh="查看全部作品 →" data-en="View all works →">查看全部作品 →</a>
+          <a class="section-link" href="./works.html" data-zh="查看全部 15 部作品 →" data-en="View all 15 works →">查看全部 15 部作品 →</a>
         </div>
         <div id="featured-grid" class="card-grid"></div>
       </section>
 
       <section id="latest-updates" class="section">
-        <h2 data-zh="最新动态" data-en="Latest Updates">最新动态</h2>
-        <p
-          class="lead"
-          data-zh="这里记录网站与内容的更新日志。后续每次新增作品、截图或分析都会在此刷新。"
-          data-en="This feed tracks site and content updates. New works, screenshots, and analysis updates will appear here."
-        >
-          这里记录网站与内容的更新日志。后续每次新增作品、截图或分析都会在此刷新。
-        </p>
-        <div id="news-grid" class="news-grid"></div>
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow" data-zh="TIMELINE · 2024–2026" data-en="TIMELINE · 2024–2026">TIMELINE · 2024–2026</span>
+            <h2 data-zh="最新动态" data-en="Latest Updates">最新动态</h2>
+            <p
+              class="lead"
+              data-zh="按年份追踪 2024–2026 年公开奖项荣誉、公益发声与档案库更新记录，所有动态均基于公开权威信息整理。"
+              data-en="Track verified 2024–2026 awards-season milestones, public initiatives, and archive upgrades filtered by year."
+            >
+              按年份追踪 2024–2026 年公开奖项荣誉、公益发声与档案库更新记录，所有动态均基于公开权威信息整理。
+            </p>
+          </div>
+          <div id="news-filter" class="filter-pills" role="group" aria-label="按年份筛选最新动态" data-aria-label-zh="按年份筛选最新动态" data-aria-label-en="Filter latest updates by year"></div>
+        </div>
+        <div id="news-grid" class="news-timeline"></div>
       </section>
     </main>
 
@@ -155,10 +206,10 @@
             <p class="footer-brand">LIU YIFEI ARCHIVE</p>
             <p
               class="footer-tagline"
-              data-zh="非商业双语影视生涯公开资料档案库"
-              data-en="Non-commercial bilingual filmography & career public archive"
+              data-zh="非商业双语影视生涯公开资料档案库 · 最近更新：2026年12月"
+              data-en="Non-commercial bilingual filmography & career public archive · Last Updated: Dec 2026"
             >
-              非商业双语影视生涯公开资料档案库
+              非商业双语影视生涯公开资料档案库 · 最近更新：2026年12月
             </p>
           </div>
           <nav class="footer-nav" aria-label="页脚导航" data-aria-label-zh="页脚导航" data-aria-label-en="Footer navigation">
@@ -170,10 +221,10 @@
         </div>
         <p
           class="footer-disclaimer"
-          data-zh="声明：本站为非商业性质的公开资料整理与学习展示。图片主要来自可公开访问的维基媒体条目缩略图，版权归原权利方所有；如需删除或修正，请联系维护者。"
-          data-en="Disclaimer: This is a non-commercial fan archive for public-information indexing. Images are referenced from publicly accessible Wikimedia thumbnails, with rights belonging to their original owners."
+          data-zh="声明：本站为非商业性质的公开资料整理与学习展示。文字事实与奖项记录依据公开百科及官方发布信息核校；海报图片引用公开影视数据库高清片源，版权归原权利方所有。"
+          data-en="Disclaimer: This is a non-commercial fan archive for public-information indexing. Career facts and awards are verified from public encyclopedia and official records; poster artwork is referenced from public cinema catalog sources with rights belonging to original owners."
         >
-          声明：本站为非商业性质的公开资料整理与学习展示。图片主要来自可公开访问的维基媒体条目缩略图，版权归原权利方所有；如需删除或修正，请联系维护者。
+          声明：本站为非商业性质的公开资料整理与学习展示。文字事实与奖项记录依据公开百科及官方发布信息核校；海报图片引用公开影视数据库高清片源，版权归原权利方所有。
         </p>
       </div>
     </footer>
