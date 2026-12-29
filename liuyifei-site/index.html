@@ -10,37 +10,58 @@
     <link rel="stylesheet" href="./assets/style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content" data-i18n="skipToMain">跳至主要内容</a>
+
     <header class="topbar">
       <div class="site-wrap topbar-inner">
         <a class="brand" href="./index.html">LIU YIFEI ARCHIVE</a>
-        <nav class="nav">
-          <a class="active" href="./index.html" data-i18n="navHome">首页</a>
+        <nav class="nav" aria-label="主导航" data-aria-label-zh="主导航" data-aria-label-en="Primary navigation">
+          <a class="active" aria-current="page" href="./index.html" data-i18n="navHome">首页</a>
           <a href="./works.html" data-i18n="navWorks">作品</a>
           <a href="./analysis.html" data-i18n="navAnalysis">人物分析</a>
           <a href="./gallery.html" data-i18n="navGallery">作品截图</a>
         </nav>
-        <button id="lang-switch" class="lang-switch" type="button">EN</button>
+        <button
+          id="lang-switch"
+          class="lang-switch"
+          type="button"
+          aria-pressed="false"
+          aria-label="切换到英文"
+          data-aria-label-zh="切换到英文"
+          data-aria-label-en="Switch to Chinese"
+        >EN</button>
       </div>
     </header>
 
-    <main class="site-wrap">
+    <main id="main-content" class="site-wrap" tabindex="-1">
       <section class="hero reveal" data-reveal>
         <div class="hero-copy" data-parallax="0.18">
-          <span class="kicker" data-zh="影视生涯档案" data-en="Career Archive">影视生涯档案</span>
+          <span class="kicker" data-zh="影视生涯档案 · 2003–2024" data-en="Career Archive · 2003–2024">影视生涯档案 · 2003–2024</span>
           <h1 data-zh="刘亦菲" data-en="Liu Yifei">刘亦菲</h1>
           <p
-            data-zh="本网站为公开资料整理站，聚焦刘亦菲在电视剧与电影领域的代表作品、角色演进与风格特征。内容以可公开访问来源为基础，适合快速浏览和后续持续维护。"
-            data-en="This fan-made archive compiles publicly available information about Liu Yifei's film and television career, highlighting representative works, role evolution, and screen style."
+            class="hero-subtitle"
+            data-zh="从古典武侠到国际大银幕，再到当代女性成长叙事。本档案以公开资料为基础，系统梳理影视代表作、角色演进脉络、评分快照与阶段可视化。"
+            data-en="From classical wuxia epics to global cinema and contemporary female-growth dramas. This public archive maps key works, role evolution, rating snapshots, and career analytics."
           >
-            本网站为公开资料整理站，聚焦刘亦菲在电视剧与电影领域的代表作品、角色演进与风格特征。内容以可公开访问来源为基础，适合快速浏览和后续持续维护。
+            从古典武侠到国际大银幕，再到当代女性成长叙事。本档案以公开资料为基础，系统梳理影视代表作、角色演进脉络、评分快照与阶段可视化。
           </p>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="./works.html" data-zh="浏览作品全览" data-en="Explore Filmography">浏览作品全览</a>
+            <a class="btn-secondary" href="./analysis.html" data-zh="查看生涯分析" data-en="Career Analysis">查看生涯分析</a>
+          </div>
+
+          <div id="hero-stats" class="hero-stats" aria-label="档案概览数据" data-aria-label-zh="档案概览数据" data-aria-label-en="Archive summary statistics"></div>
         </div>
 
         <aside class="poster-card poster-focus reveal" data-reveal data-parallax="0.32">
-          <img src="https://upload.wikimedia.org/wikipedia/en/1/17/Mulan_%282020_film%29_poster.jpg" alt="Mulan poster" referrerpolicy="no-referrer" />
+          <div class="poster-frame">
+            <img src="https://upload.wikimedia.org/wikipedia/en/1/17/Mulan_%282020_film%29_poster.jpg" alt="《花木兰》(2020) 电影海报" data-alt-zh="《花木兰》(2020) 电影海报" data-alt-en="Mulan (2020) theatrical poster" referrerpolicy="no-referrer" />
+            <span class="poster-tag" data-zh="焦点作品" data-en="Spotlight">焦点作品</span>
+          </div>
           <div class="poster-info">
             <p class="title" data-zh="国际阶段代表作" data-en="International Breakout">国际阶段代表作</p>
-            <p class="meta" data-zh="《花木兰》 (2020)" data-en="Mulan (2020)">《花木兰》 (2020)</p>
+            <p class="meta" data-zh="《花木兰》 (2020) · 饰演 花木兰" data-en="Mulan (2020) · as Hua Mulan">《花木兰》 (2020) · 饰演 花木兰</p>
           </div>
         </aside>
       </section>
@@ -49,10 +70,10 @@
         <h2 data-zh="人物简介" data-en="Profile">人物简介</h2>
         <p
           class="lead"
-          data-zh="刘亦菲（Crystal Liu），华语影视演员。早期以古装剧角色形成大众认知，后逐步扩展至商业电影与现代题材剧集。"
-          data-en="Liu Yifei (Crystal Liu) is a Chinese-screen actress known for early costume-drama roles and later expansion into commercial films and modern TV narratives."
+          data-zh="刘亦菲（Crystal Liu），华语影视演员。早期以古装剧角色形成大众认知，后逐步扩展至商业电影、国际影展文艺片与现代题材剧集。"
+          data-en="Liu Yifei (Crystal Liu) is a Chinese-screen actress known for iconic early costume-drama roles and later expansion across commercial cinema, international festival films, and modern TV narratives."
         >
-          刘亦菲（Crystal Liu），华语影视演员。早期以古装剧角色形成大众认知，后逐步扩展至商业电影与现代题材剧集。
+          刘亦菲（Crystal Liu），华语影视演员。早期以古装剧角色形成大众认知，后逐步扩展至商业电影、国际影展文艺片与现代题材剧集。
         </p>
 
         <div class="analysis-layout" style="margin-top: 16px">
@@ -76,14 +97,19 @@
       </section>
 
       <section class="section">
-        <h2 data-zh="代表作品" data-en="Featured Works">代表作品</h2>
-        <p
-          class="lead"
-          data-zh="从古装经典到现代都市，再到国际商业电影，这里先展示三部高辨识度节点作品。"
-          data-en="From iconic costume dramas to modern urban stories and global blockbusters, here are three key milestones."
-        >
-          从古装经典到现代都市，再到国际商业电影，这里先展示三部高辨识度节点作品。
-        </p>
+        <div class="section-head">
+          <div>
+            <h2 data-zh="代表作品" data-en="Featured Works">代表作品</h2>
+            <p
+              class="lead"
+              data-zh="从古装经典到现代都市，再到国际商业电影，点击任意卡片可查看完整剧情简介、角色标签与评分快照。"
+              data-en="From iconic costume dramas to modern urban stories and global blockbusters. Click any card to view full synopsis, role tags, and rating snapshots."
+            >
+              从古装经典到现代都市，再到国际商业电影，点击任意卡片可查看完整剧情简介、角色标签与评分快照。
+            </p>
+          </div>
+          <a class="section-link" href="./works.html" data-zh="查看全部作品 →" data-en="View all works →">查看全部作品 →</a>
+        </div>
         <div id="featured-grid" class="card-grid"></div>
       </section>
 
@@ -98,16 +124,59 @@
         </p>
         <div id="news-grid" class="news-grid"></div>
       </section>
+    </main>
 
-      <section class="footer-note">
+    <div
+      id="work-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="work-modal-title"
+      aria-describedby="work-modal-synopsis"
+      hidden
+    >
+      <div class="modal-dialog work-modal-dialog">
+        <button
+          id="work-modal-close"
+          class="modal-close"
+          type="button"
+          aria-label="关闭作品详情"
+          data-aria-label-zh="关闭作品详情"
+          data-aria-label-en="Close work details"
+        >&times;</button>
+        <div id="work-modal-body" class="work-modal-body"></div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-wrap footer-inner">
+        <div class="footer-top">
+          <div>
+            <p class="footer-brand">LIU YIFEI ARCHIVE</p>
+            <p
+              class="footer-tagline"
+              data-zh="非商业双语影视生涯公开资料档案库"
+              data-en="Non-commercial bilingual filmography & career public archive"
+            >
+              非商业双语影视生涯公开资料档案库
+            </p>
+          </div>
+          <nav class="footer-nav" aria-label="页脚导航" data-aria-label-zh="页脚导航" data-aria-label-en="Footer navigation">
+            <a href="./index.html" data-i18n="navHome">首页</a>
+            <a href="./works.html" data-i18n="navWorks">作品</a>
+            <a href="./analysis.html" data-i18n="navAnalysis">人物分析</a>
+            <a href="./gallery.html" data-i18n="navGallery">作品截图</a>
+          </nav>
+        </div>
         <p
+          class="footer-disclaimer"
           data-zh="声明：本站为非商业性质的公开资料整理与学习展示。图片主要来自可公开访问的维基媒体条目缩略图，版权归原权利方所有；如需删除或修正，请联系维护者。"
           data-en="Disclaimer: This is a non-commercial fan archive for public-information indexing. Images are referenced from publicly accessible Wikimedia thumbnails, with rights belonging to their original owners."
         >
           声明：本站为非商业性质的公开资料整理与学习展示。图片主要来自可公开访问的维基媒体条目缩略图，版权归原权利方所有；如需删除或修正，请联系维护者。
         </p>
-      </section>
-    </main>
+      </div>
+    </footer>
 
     <script src="./assets/works-data.js"></script>
     <script src="./assets/app.js"></script>

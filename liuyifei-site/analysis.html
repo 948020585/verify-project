@@ -10,127 +10,89 @@
     <link rel="stylesheet" href="./assets/style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content" data-i18n="skipToMain">跳至主要内容</a>
+
     <header class="topbar">
       <div class="site-wrap topbar-inner">
         <a class="brand" href="./index.html">LIU YIFEI ARCHIVE</a>
-        <nav class="nav">
+        <nav class="nav" aria-label="主导航" data-aria-label-zh="主导航" data-aria-label-en="Primary navigation">
           <a href="./index.html" data-i18n="navHome">首页</a>
           <a href="./works.html" data-i18n="navWorks">作品</a>
-          <a class="active" href="./analysis.html" data-i18n="navAnalysis">人物分析</a>
+          <a class="active" aria-current="page" href="./analysis.html" data-i18n="navAnalysis">人物分析</a>
           <a href="./gallery.html" data-i18n="navGallery">作品截图</a>
         </nav>
-        <button id="lang-switch" class="lang-switch" type="button">EN</button>
+        <button
+          id="lang-switch"
+          class="lang-switch"
+          type="button"
+          aria-pressed="false"
+          aria-label="切换到英文"
+          data-aria-label-zh="切换到英文"
+          data-aria-label-en="Switch to Chinese"
+        >EN</button>
       </div>
     </header>
 
-    <main class="site-wrap">
-      <section class="section" style="margin-top: 56px">
+    <main id="main-content" class="site-wrap" tabindex="-1">
+      <section class="section page-header">
         <span class="kicker" data-zh="人物分析" data-en="Profile Analysis">人物分析</span>
-        <h2 data-zh="表演路径与角色结构" data-en="Performance Path & Role Structure">表演路径与角色结构</h2>
+        <h1 class="page-title" data-zh="表演路径与角色结构" data-en="Performance Path & Role Structure">表演路径与角色结构</h1>
         <p
           class="lead"
-          data-zh="以下内容是基于公开作品信息的观察性分析，不涉及隐私信息，重点放在角色类型、题材变化与阶段性转向。"
-          data-en="The following is an observation-based analysis built on public filmography data, focusing on role types, genre shifts, and phase transitions."
+          data-zh="以下内容是基于公开作品信息的观察性分析与动态数据统计，聚焦角色类型、年代分布、题材变化与阶段性转向。"
+          data-en="Observation-based analysis and dynamic statistics built from public filmography data, focusing on role types, decade distribution, genre shifts, and phase transitions."
         >
-          以下内容是基于公开作品信息的观察性分析，不涉及隐私信息，重点放在角色类型、题材变化与阶段性转向。
+          以下内容是基于公开作品信息的观察性分析与动态数据统计，聚焦角色类型、年代分布、题材变化与阶段性转向。
         </p>
       </section>
 
-      <section class="analysis-layout">
-        <article class="analysis-block">
-          <h3 data-zh="1. 古装气质建立期" data-en="1. Classical Persona Formation">1. 古装气质建立期</h3>
-          <p
-            data-zh="2003-2006年通过《天龙八部》《仙剑奇侠传》《神雕侠侣》等作品完成高辨识度角色绑定，核心关键词是古典、清冷、克制。"
-            data-en="From 2003 to 2006, key roles in costume dramas established a highly recognizable screen image defined by classical elegance and restraint."
-          >
-            2003-2006年通过《天龙八部》《仙剑奇侠传》《神雕侠侣》等作品完成高辨识度角色绑定，核心关键词是古典、清冷、克制。
-          </p>
-        </article>
+      <section id="data-overview" class="section">
+        <h2 data-zh="多维作品统计" data-en="Multi-Dimensional Archive Statistics">多维作品统计</h2>
+        <p
+          class="lead"
+          data-zh="以下指标由作品数据库实时聚合生成，直观呈现年代跨度、媒介结构与题材分布。"
+          data-en="Aggregated dynamically from the filmography dataset to show career span, medium balance, decade density, and genre distribution."
+        >
+          以下指标由作品数据库实时聚合生成，直观呈现年代跨度、媒介结构与题材分布。
+        </p>
 
-        <article class="analysis-block">
-          <h3 data-zh="2. 电影市场扩展期" data-en="2. Film-Market Expansion">2. 电影市场扩展期</h3>
-          <p
-            data-zh="2008年后进入更密集的电影产出阶段，动作、历史、都市爱情等类型并行，重点是从单一标签向商业类型适配能力转移。"
-            data-en="After 2008, she entered a denser film period across action, historical, and urban romance genres, broadening beyond a single star image."
-          >
-            2008年后进入更密集的电影产出阶段，动作、历史、都市爱情等类型并行，重点是从单一标签向商业类型适配能力转移。
-          </p>
-        </article>
+        <div id="analysis-kpis" class="kpi-grid"></div>
 
-        <article class="analysis-block">
-          <h3 data-zh="3. 国际曝光节点" data-en="3. International Exposure Node">3. 国际曝光节点</h3>
-          <p
-            data-zh="《花木兰》将其放入全球商业电影语境，讨论度与关注范围显著扩大，也成为其职业生涯中的跨市场节点。"
-            data-en="Mulan placed her in a global commercial context, markedly expanding conversation range and market visibility."
-          >
-            《花木兰》将其放入全球商业电影语境，讨论度与关注范围显著扩大，也成为其职业生涯中的跨市场节点。
-          </p>
-        </article>
+        <div class="analysis-layout" style="margin-top: 16px">
+          <article class="analysis-block chart-block">
+            <h3 data-zh="年代与媒介分布" data-en="Decade & Medium Distribution">年代与媒介分布</h3>
+            <div id="decade-chart" class="metric-list"></div>
+          </article>
 
-        <article class="analysis-block">
-          <h3 data-zh="4. 剧集回归与现实题材" data-en="4. Return to TV and Contemporary Drama">4. 剧集回归与现实题材</h3>
-          <p
-            data-zh="《梦华录》《去有风的地方》《玫瑰的故事》显示其回归剧集后在女性成长叙事中的持续输出，风格更偏生活化与层次化。"
-            data-en="Recent TV works show a stronger focus on female-growth narratives, with more naturalistic and layered emotional textures."
-          >
-            《梦华录》《去有风的地方》《玫瑰的故事》显示其回归剧集后在女性成长叙事中的持续输出，风格更偏生活化与层次化。
-          </p>
-        </article>
+          <article class="analysis-block chart-block">
+            <h3 data-zh="题材类型统计" data-en="Genre Breakdown">题材类型统计</h3>
+            <div id="genre-chart" class="metric-list"></div>
+          </article>
+        </div>
       </section>
 
-      <section class="section">
-        <h2 data-zh="阶段时间线" data-en="Career Timeline">阶段时间线</h2>
-        <div class="timeline">
-          <div class="timeline-item">
-            <h4 data-zh="2003-2006: 电视剧成名阶段" data-en="2003-2006: Breakout TV Era">2003-2006: 电视剧成名阶段</h4>
-            <p
-              data-zh="代表作集中于古装与青春武侠，建立大众认知。"
-              data-en="Costume and wuxia TV roles shaped early mainstream recognition."
-            >
-              代表作集中于古装与青春武侠，建立大众认知。
-            </p>
-          </div>
+      <section id="career-timeline" class="section">
+        <h2 data-zh="交互式阶段时间线" data-en="Interactive Career Timeline">交互式阶段时间线</h2>
+        <p
+          class="lead"
+          data-zh="点击或切换不同演艺阶段，展开查看该时期的关键词、角色策略及对应的代表作品列表。"
+          data-en="Select or expand any career stage below to inspect its core themes, stylistic shifts, and matching works from the archive."
+        >
+          点击或切换不同演艺阶段，展开查看该时期的关键词、角色策略及对应的代表作品列表。
+        </p>
 
-          <div class="timeline-item">
-            <h4 data-zh="2008-2017: 电影主线推进" data-en="2008-2017: Film-Led Progression">2008-2017: 电影主线推进</h4>
-            <p
-              data-zh="作品类型覆盖动作、爱情、历史与奇幻，商业片密度提升。"
-              data-en="A broader film mix across action, romance, historical, and fantasy projects."
-            >
-              作品类型覆盖动作、爱情、历史与奇幻，商业片密度提升。
-            </p>
-          </div>
-
-          <div class="timeline-item">
-            <h4 data-zh="2020: 国际项目放大" data-en="2020: International Amplification">2020: 国际项目放大</h4>
-            <p
-              data-zh="《花木兰》成为全球曝光度最高节点之一。"
-              data-en="Mulan became one of the highest-visibility global milestones."
-            >
-              《花木兰》成为全球曝光度最高节点之一。
-            </p>
-          </div>
-
-          <div class="timeline-item">
-            <h4 data-zh="2022-至今: 剧集回潮" data-en="2022-Present: TV Resurgence">2022-至今: 剧集回潮</h4>
-            <p
-              data-zh="通过古装与都市题材双线并行，完成观众层的再次拓展。"
-              data-en="Parallel success in costume and modern dramas broadened audience layers again."
-            >
-              通过古装与都市题材双线并行，完成观众层的再次拓展。
-            </p>
-          </div>
-        </div>
+        <div id="era-selector" class="era-selector" role="group" aria-label="选择职业阶段" data-aria-label-zh="选择职业阶段" data-aria-label-en="Select career era"></div>
+        <div id="era-detail-panel" class="era-detail-panel" aria-live="polite"></div>
       </section>
 
       <section id="awards-visual" class="section">
         <h2 data-zh="评分与奖项可视化" data-en="Ratings & Awards Visuals">评分与奖项可视化</h2>
         <p
           class="lead"
-          data-zh="评分为公开站点抓取时的快照数据（仅展示部分代表作）；奖项节点按公开资料整理。"
-          data-en="Ratings are snapshot values from public pages (selected works only), while award milestones are curated from public records."
+          data-zh="评分为公开站点抓取时的快照数据；奖项节点按公开资料整理。"
+          data-en="Ratings are snapshot values from public pages, while award milestones are curated from public records."
         >
-          评分为公开站点抓取时的快照数据（仅展示部分代表作）；奖项节点按公开资料整理。
+          评分为公开站点抓取时的快照数据；奖项节点按公开资料整理。
         </p>
 
         <div class="analysis-layout" style="margin-top: 16px">
@@ -145,16 +107,37 @@
           </article>
         </div>
       </section>
-
-      <section class="footer-note">
-        <p
-          data-zh="说明：此页可继续扩展角色关键词雷达图、题材分布热力图等模块，便于纵向追踪职业变化。"
-          data-en="Note: This page can be extended with role-keyword radar charts and genre heatmaps for deeper longitudinal tracking."
-        >
-          说明：此页可继续扩展角色关键词雷达图、题材分布热力图等模块，便于纵向追踪职业变化。
-        </p>
-      </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="site-wrap footer-inner">
+        <div class="footer-top">
+          <div>
+            <p class="footer-brand">LIU YIFEI ARCHIVE</p>
+            <p
+              class="footer-tagline"
+              data-zh="非商业双语影视生涯公开资料档案库"
+              data-en="Non-commercial bilingual filmography & career public archive"
+            >
+              非商业双语影视生涯公开资料档案库
+            </p>
+          </div>
+          <nav class="footer-nav" aria-label="页脚导航" data-aria-label-zh="页脚导航" data-aria-label-en="Footer navigation">
+            <a href="./index.html" data-i18n="navHome">首页</a>
+            <a href="./works.html" data-i18n="navWorks">作品</a>
+            <a href="./analysis.html" data-i18n="navAnalysis">人物分析</a>
+            <a href="./gallery.html" data-i18n="navGallery">作品截图</a>
+          </nav>
+        </div>
+        <p
+          class="footer-disclaimer"
+          data-zh="说明：本页统计图表与阶段时间线均由公开作品数据实时驱动，随中英文切换自动更新。本站为非商业学习与资料归档展示。"
+          data-en="Note: Charts and timeline modules on this page are driven dynamically by public filmography data and update seamlessly across Chinese and English."
+        >
+          说明：本页统计图表与阶段时间线均由公开作品数据实时驱动，随中英文切换自动更新。本站为非商业学习与资料归档展示。
+        </p>
+      </div>
+    </footer>
 
     <script src="./assets/works-data.js"></script>
     <script src="./assets/app.js"></script>

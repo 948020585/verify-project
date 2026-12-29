@@ -10,46 +10,136 @@
     <link rel="stylesheet" href="./assets/style.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content" data-i18n="skipToMain">跳至主要内容</a>
+
     <header class="topbar">
       <div class="site-wrap topbar-inner">
         <a class="brand" href="./index.html">LIU YIFEI ARCHIVE</a>
-        <nav class="nav">
+        <nav class="nav" aria-label="主导航" data-aria-label-zh="主导航" data-aria-label-en="Primary navigation">
           <a href="./index.html" data-i18n="navHome">首页</a>
-          <a class="active" href="./works.html" data-i18n="navWorks">作品</a>
+          <a class="active" aria-current="page" href="./works.html" data-i18n="navWorks">作品</a>
           <a href="./analysis.html" data-i18n="navAnalysis">人物分析</a>
           <a href="./gallery.html" data-i18n="navGallery">作品截图</a>
         </nav>
-        <button id="lang-switch" class="lang-switch" type="button">EN</button>
+        <button
+          id="lang-switch"
+          class="lang-switch"
+          type="button"
+          aria-pressed="false"
+          aria-label="切换到英文"
+          data-aria-label-zh="切换到英文"
+          data-aria-label-en="Switch to Chinese"
+        >EN</button>
       </div>
     </header>
 
-    <main class="site-wrap">
-      <section class="section" style="margin-top: 56px">
+    <main id="main-content" class="site-wrap" tabindex="-1">
+      <section class="section page-header">
         <span class="kicker" data-zh="作品简介" data-en="Works Overview">作品简介</span>
-        <h2 data-zh="影视作品全览" data-en="Filmography at a Glance">影视作品全览</h2>
+        <h1 class="page-title" data-zh="影视作品全览" data-en="Filmography at a Glance">影视作品全览</h1>
         <p
           class="lead"
-          data-zh="按时间轴整理主要影视作品，覆盖电视剧与电影。每张卡片附有维基、IMDb、豆瓣入口，便于快速查证和延伸阅读。"
-          data-en="A chronological list of major TV and film works. Each card includes Wiki, IMDb, and Douban links for quick verification and deeper reading."
+          data-zh="支持中英文关键词搜索、分类筛选与多维排序。点击任意作品卡片可打开详情弹窗，查看完整剧情、角色标签、亮点与评分数据。"
+          data-en="Search across Chinese and English titles, roles, tags, or highlights, combine category filters and sorting, and click any card to open full details."
         >
-          按时间轴整理主要影视作品，覆盖电视剧与电影。每张卡片附有维基、IMDb、豆瓣入口，便于快速查证和延伸阅读。
+          支持中英文关键词搜索、分类筛选与多维排序。点击任意作品卡片可打开详情弹窗，查看完整剧情、角色标签、亮点与评分数据。
         </p>
       </section>
 
-      <section class="section" style="margin-top: 18px">
-        <div id="works-filter" style="display: flex; gap: 10px; flex-wrap: wrap"></div>
+      <section class="section" style="margin-top: 18px" aria-label="作品筛选与列表" data-aria-label-zh="作品筛选与列表" data-aria-label-en="Works filter and catalog">
+        <div class="controls-bar">
+          <div class="search-field">
+            <label for="works-search" class="sr-only" data-i18n="searchLabel">搜索作品</label>
+            <input
+              id="works-search"
+              class="control-input"
+              type="search"
+              placeholder="搜索片名、角色、标签或亮点（支持中/英文）…"
+              data-placeholder-zh="搜索片名、角色、标签或亮点（支持中/英文）…"
+              data-placeholder-en="Search title, role, tags, or highlights (zh/en)…"
+              autocomplete="off"
+            />
+            <button
+              id="works-search-clear"
+              class="search-clear"
+              type="button"
+              hidden
+              aria-label="清空搜索"
+              data-aria-label-zh="清空搜索"
+              data-aria-label-en="Clear search"
+            >&times;</button>
+          </div>
+
+          <div class="controls-group">
+            <div id="works-filter" class="filter-pills" role="group" aria-label="按类别筛选" data-aria-label-zh="按类别筛选" data-aria-label-en="Filter by category"></div>
+
+            <div class="sort-field">
+              <label for="works-sort" class="sort-label" data-i18n="sortLabel">排序</label>
+              <select id="works-sort" class="control-select">
+                <option value="year-desc" data-i18n="sortYearDesc">年份：从新到旧</option>
+                <option value="year-asc" data-i18n="sortYearAsc">年份：从旧到新</option>
+                <option value="rating-desc" data-i18n="sortRatingDesc">评分：从高到低</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <p id="works-count" class="results-count" aria-live="polite"></p>
         <div id="works-grid" class="card-grid"></div>
       </section>
-
-      <section class="footer-note">
-        <p
-          data-zh="提示：若个别外链在你的网络环境打不开，可优先使用同卡片内的其他来源链接（Wiki / IMDb / 豆瓣）。"
-          data-en="Tip: If one source is unavailable in your network, use the alternative links on the same card (Wiki / IMDb / Douban)."
-        >
-          提示：若个别外链在你的网络环境打不开，可优先使用同卡片内的其他来源链接（Wiki / IMDb / 豆瓣）。
-        </p>
-      </section>
     </main>
+
+    <div
+      id="work-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="work-modal-title"
+      aria-describedby="work-modal-synopsis"
+      hidden
+    >
+      <div class="modal-dialog work-modal-dialog">
+        <button
+          id="work-modal-close"
+          class="modal-close"
+          type="button"
+          aria-label="关闭作品详情"
+          data-aria-label-zh="关闭作品详情"
+          data-aria-label-en="Close work details"
+        >&times;</button>
+        <div id="work-modal-body" class="work-modal-body"></div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="site-wrap footer-inner">
+        <div class="footer-top">
+          <div>
+            <p class="footer-brand">LIU YIFEI ARCHIVE</p>
+            <p
+              class="footer-tagline"
+              data-zh="非商业双语影视生涯公开资料档案库"
+              data-en="Non-commercial bilingual filmography & career public archive"
+            >
+              非商业双语影视生涯公开资料档案库
+            </p>
+          </div>
+          <nav class="footer-nav" aria-label="页脚导航" data-aria-label-zh="页脚导航" data-aria-label-en="Footer navigation">
+            <a href="./index.html" data-i18n="navHome">首页</a>
+            <a href="./works.html" data-i18n="navWorks">作品</a>
+            <a href="./analysis.html" data-i18n="navAnalysis">人物分析</a>
+            <a href="./gallery.html" data-i18n="navGallery">作品截图</a>
+          </nav>
+        </div>
+        <p
+          class="footer-disclaimer"
+          data-zh="提示与声明：若个别外链在你的网络环境打不开，可优先使用同卡片内的其他来源链接（Wiki / IMDb / 豆瓣）。本站为非商业性质的公开资料整理，图片版权归原权利方所有。"
+          data-en="Note & Disclaimer: If one external source is unavailable in your network, try the alternative links on the same card (Wiki / IMDb / Douban). This is a non-commercial public archive."
+        >
+          提示与声明：若个别外链在你的网络环境打不开，可优先使用同卡片内的其他来源链接（Wiki / IMDb / 豆瓣）。本站为非商业性质的公开资料整理，图片版权归原权利方所有。
+        </p>
+      </div>
+    </footer>
 
     <script src="./assets/works-data.js"></script>
     <script src="./assets/app.js"></script>
