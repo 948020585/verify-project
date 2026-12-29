@@ -6,6 +6,7 @@
       navWorks: "作品",
       navAnalysis: "人物分析",
       navGallery: "作品截图",
+      navMenu: "菜单",
       switchLabel: "EN",
       filterAll: "全部",
       filterTv: "电视剧",
@@ -66,6 +67,7 @@
       navWorks: "Works",
       navAnalysis: "Analysis",
       navGallery: "Screenshots",
+      navMenu: "Menu",
       switchLabel: "中",
       filterAll: "All",
       filterTv: "TV",
@@ -141,17 +143,164 @@
 
   // Modal & Lightbox runtime state
   let activeWorkModalId = null;
-  let lastWorkModalTrigger = null;
   let currentGalleryItems = [];
   let activeLightboxIndex = -1;
-  let lastLightboxTrigger = null;
 
-  // Singleton IntersectionObserver to prevent observer leaks on re-renders
+  // Singleton IntersectionObserver (fallback when CSS scroll-driven animations are unsupported)
   let revealObserver = null;
   const observedRevealNodes = new WeakSet();
 
   // Parallax & tilt shared transform state for .poster-focus
   let posterParallaxY = 0;
+
+  // Lazy feature detection for discrete display transitions (Firefox/Safari top-layer exit fallback)
+  let supportsDisplayTransition;
+  function canTransitionDisplay() {
+    if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+    if (
+      !window.CSS ||
+      typeof window.CSS.supports !== "function" ||
+      !window.CSS.supports("transition-behavior", "allow-discrete") ||
+      !document.body
+    ) {
+      return false;
+    }
+    const probe = document.createElement("div");
+    probe.style.cssText =
+      "transition: display 1s allow-discrete !important; display: block;";
+    document.body.appendChild(probe);
+    getComputedStyle(probe).display;
+    probe.style.display = "none";
+    supportsDisplayTransition = getComputedStyle(probe).display === "block";
+    probe.remove();
+    return supportsDisplayTransition;
+  }
+
+  function supportsTopLayerExit() {
+    return Boolean(
+      window.CSS &&
+        typeof window.CSS.supports === "function" &&
+        window.CSS.supports("overlay", "auto") &&
+        canTransitionDisplay()
+    );
+  }
+
+  async function closeTopLayerDialog(dialog) {
+    if (!dialog || !dialog.open) return;
+    if (!supportsTopLayerExit()) {
+      dialog.setAttribute("data-closing", "");
+      const animations =
+        typeof dialog.getAnimations === "function"
+          ? dialog.getAnimations({ subtree: true })
+          : [];
+      if (animations.length > 0) {
+        await Promise.race([
+          Promise.allSettled(animations.map((a) => a.finished)),
+          new Promise((resolve) => setTimeout(resolve, 1000))
+        ]);
+      }
+      if (!dialog.hasAttribute("data-closing")) return;
+      dialog.removeAttribute("data-closing");
+    }
+    dialog.close();
+  }
+
+  // Fallback for browsers without native <dialog closedby="any"> support (e.g., Safari)
+  function attachLightDismissFallback(dialog) {
+    if ("closedBy" in HTMLDialogElement.prototype) return;
+    const isOutside = (event) => {
+      const rect = dialog.getBoundingClientRect();
+      return (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      );
+    };
+    let pressedOutside = false;
+    dialog.addEventListener("pointerdown", (event) => {
+      pressedOutside = isOutside(event);
+    });
+    dialog.addEventListener("pointerup", (event) => {
+      if (pressedOutside && isOutside(event)) {
+        closeTopLayerDialog(dialog);
+      }
+      pressedOutside = false;
+    });
+  }
+
+  // Conditionally load Popover polyfill only when native Popover API is absent
+  function ensurePopoverPolyfill() {
+    if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
+      import(
+        "https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js"
+      ).catch(() => {});
+    }
+  }
+
+  // Responsive popover navbar: dynamically toggles .is-wide when all inline items fit
+  function setupResponsiveNavbar() {
+    const header = document.querySelector(".topbar");
+    const inner = document.querySelector(".topbar-inner");
+    const menu = document.querySelector("#site-menu");
+    if (!header || !inner || !menu || header.dataset.navBound === "true") return;
+    header.dataset.navBound = "true";
+
+    let lastHeaderWidth = 0;
+    let rafId = 0;
+
+    const measure = () => {
+      const wasOpen =
+        !header.classList.contains("is-wide") && menu.matches(":popover-open");
+
+      header.classList.add("is-measuring");
+      header.classList.add("is-wide");
+      menu.removeAttribute("popover");
+
+      const fits = inner.scrollWidth <= inner.clientWidth + 1;
+
+      if (fits) {
+        header.classList.add("is-wide");
+        menu.removeAttribute("popover");
+      } else {
+        header.classList.remove("is-wide");
+        menu.setAttribute("popover", "auto");
+        if (wasOpen && typeof menu.showPopover === "function") {
+          try {
+            menu.showPopover();
+          } catch (_) {}
+        }
+      }
+
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        header.classList.remove("is-measuring");
+        rafId = 0;
+      });
+    };
+
+    const onResize = () => {
+      const currentWidth = header.clientWidth;
+      const isCurrentlyWide = header.classList.contains("is-wide");
+      if (isCurrentlyWide || currentWidth > lastHeaderWidth || lastHeaderWidth === 0) {
+        measure();
+      }
+      lastHeaderWidth = currentWidth;
+    };
+
+    measure();
+    lastHeaderWidth = header.clientWidth;
+
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(onResize);
+      ro.observe(header);
+      ro.observe(menu);
+    } else {
+      window.addEventListener("resize", measure, { passive: true });
+    }
+
+    header.syncNavbar = measure;
+  }
 
   function text(key) {
     return (i18n[currentLang] && i18n[currentLang][key]) || key;
@@ -280,30 +429,10 @@
         currentLang === "zh" ? text("langAriaToEn") : text("langAriaToZh")
       );
     }
-  }
 
-  function getFocusableElements(container) {
-    if (!container) return [];
-    const selector =
-      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-    return Array.from(container.querySelectorAll(selector)).filter(
-      (el) => !el.hidden && el.offsetParent !== null
-    );
-  }
-
-  function trapFocus(event, container) {
-    if (event.key !== "Tab") return;
-    const focusables = getFocusableElements(container);
-    if (!focusables.length) return;
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
+    const header = document.querySelector(".topbar");
+    if (header && typeof header.syncNavbar === "function") {
+      header.syncNavbar();
     }
   }
 
@@ -384,7 +513,7 @@
             <span class="badge">${escapeHtml(labelType)}</span>
             ${genre ? `<span class="badge badge-subtle">${escapeHtml(genre)}</span>` : ""}
           </div>
-          <h2 id="work-modal-title" class="work-modal-title">${escapeHtml(title)}</h2>
+          <h1 id="work-modal-title" class="work-modal-title">${escapeHtml(title)}</h1>
           <p class="work-modal-alttitle">${escapeHtml(altTitle)}</p>
           <p class="work-modal-role"><strong>${escapeHtml(text("roleLabel"))}:</strong> ${escapeHtml(role)}</p>
 
@@ -414,31 +543,23 @@
     const item = getWorkById(workId);
     if (!modal || !item) return;
 
+    // Ensure native dialog focus restoration records the invoker button
+    if (triggerEl && typeof triggerEl.focus === "function" && document.activeElement !== triggerEl) {
+      triggerEl.focus({ preventScroll: true });
+    }
+
     activeWorkModalId = workId;
-    lastWorkModalTrigger = triggerEl || document.activeElement;
     renderWorkModalContent(item);
-
-    modal.hidden = false;
-    document.body.classList.add("modal-open");
-
-    const closeBtn = document.querySelector("#work-modal-close");
-    if (closeBtn) {
-      closeBtn.focus();
+    modal.removeAttribute("data-closing");
+    if (!modal.open) {
+      modal.showModal();
     }
   }
 
   function closeWorkModal() {
     const modal = document.querySelector("#work-modal");
-    if (!modal || modal.hidden) return;
-
-    modal.hidden = true;
-    activeWorkModalId = null;
-    document.body.classList.remove("modal-open");
-
-    if (lastWorkModalTrigger && typeof lastWorkModalTrigger.focus === "function") {
-      lastWorkModalTrigger.focus();
-    }
-    lastWorkModalTrigger = null;
+    if (!modal || !modal.open) return;
+    closeTopLayerDialog(modal);
   }
 
   function setupWorkModalEvents() {
@@ -451,19 +572,18 @@
       closeBtn.addEventListener("click", closeWorkModal);
     }
 
-    modal.addEventListener("click", (event) => {
-      if (event.target === modal) {
-        closeWorkModal();
+    attachLightDismissFallback(modal);
+
+    modal.addEventListener("cancel", (event) => {
+      if (!supportsTopLayerExit()) {
+        event.preventDefault();
+        closeTopLayerDialog(modal);
       }
     });
 
-    modal.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        closeWorkModal();
-        return;
-      }
-      trapFocus(event, modal);
+    modal.addEventListener("close", () => {
+      activeWorkModalId = null;
+      modal.returnValue = "";
     });
   }
 
@@ -485,7 +605,7 @@
 
     card.innerHTML = `
       <div class="work-card-media">
-        <img src="${escapeHtml(item.poster)}" alt="${escapeHtml(title)}" loading="lazy" referrerpolicy="no-referrer" />
+        <img src="${escapeHtml(item.poster)}" alt="${escapeHtml(title)}" width="800" height="1200" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
         ${
           ratingRow
             ? `<span class="rating-pill" aria-label="${escapeHtml(
@@ -566,12 +686,11 @@
   }
 
   function sortWorks(list, sortKey) {
-    const copy = list.slice();
     if (sortKey === "year-asc") {
-      return copy.sort((a, b) => a.year - b.year);
+      return list.toSorted((a, b) => a.year - b.year);
     }
     if (sortKey === "rating-desc") {
-      return copy.sort((a, b) => {
+      return list.toSorted((a, b) => {
         const ra = getRatingById(a.id);
         const rb = getRatingById(b.id);
         const scoreA = ra ? ra.rating : -1;
@@ -580,7 +699,7 @@
         return b.year - a.year;
       });
     }
-    return copy.sort((a, b) => b.year - a.year);
+    return list.toSorted((a, b) => b.year - a.year);
   }
 
   function renderWorks() {
@@ -603,7 +722,7 @@
         .replace("{total}", window.WORKS_DATA.length);
     }
 
-    mount.innerHTML = "";
+    mount.replaceChildren();
 
     if (!sorted.length) {
       const empty = document.createElement("div");
@@ -641,7 +760,7 @@
     const bar = document.querySelector("#works-filter");
     if (!bar) return;
 
-    bar.innerHTML = "";
+    bar.replaceChildren();
     const defs = [
       { key: "all", label: "filterAll" },
       { key: "tv", label: "filterTv" },
@@ -751,7 +870,7 @@
     if (!mount || !window.WORKS_DATA) return;
 
     const featuredIds = ["condor-heroes", "mulan", "tale-of-rose"];
-    mount.innerHTML = "";
+    mount.replaceChildren();
     window.WORKS_DATA.filter((item) => featuredIds.includes(item.id)).forEach(
       (item) => mount.appendChild(createWorkCard(item))
     );
@@ -762,7 +881,7 @@
     const workSelect = document.querySelector("#gallery-work-select");
 
     if (filterBar) {
-      filterBar.innerHTML = "";
+      filterBar.replaceChildren();
       const defs = [
         { key: "all", label: "filterAll" },
         { key: "tv", label: "filterTv" },
@@ -799,9 +918,7 @@
     if (workSelect && window.WORKS_DATA) {
       const optionsSource = window.WORKS_DATA.filter(
         (item) => state.galleryType === "all" || item.type === state.galleryType
-      )
-        .slice()
-        .sort((a, b) => b.year - a.year);
+      ).toSorted((a, b) => b.year - a.year);
 
       workSelect.innerHTML = `<option value="all">${escapeHtml(
         text("galleryAllWorks")
@@ -877,31 +994,25 @@
     const lightbox = document.querySelector("#gallery-lightbox");
     if (!lightbox || !currentGalleryItems.length) return;
 
+    if (triggerEl && typeof triggerEl.focus === "function" && document.activeElement !== triggerEl) {
+      triggerEl.focus({ preventScroll: true });
+    }
+
     activeLightboxIndex =
       ((index % currentGalleryItems.length) + currentGalleryItems.length) %
       currentGalleryItems.length;
-    lastLightboxTrigger = triggerEl || document.activeElement;
     renderLightboxContent();
 
-    lightbox.hidden = false;
-    document.body.classList.add("modal-open");
-
-    const closeBtn = document.querySelector("#lightbox-close");
-    if (closeBtn) closeBtn.focus();
+    lightbox.removeAttribute("data-closing");
+    if (!lightbox.open) {
+      lightbox.showModal();
+    }
   }
 
   function closeLightbox() {
     const lightbox = document.querySelector("#gallery-lightbox");
-    if (!lightbox || lightbox.hidden) return;
-
-    lightbox.hidden = true;
-    activeLightboxIndex = -1;
-    document.body.classList.remove("modal-open");
-
-    if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === "function") {
-      lastLightboxTrigger.focus();
-    }
-    lastLightboxTrigger = null;
+    if (!lightbox || !lightbox.open) return;
+    closeTopLayerDialog(lightbox);
   }
 
   function navigateLightbox(delta) {
@@ -925,18 +1036,21 @@
     if (prevBtn) prevBtn.addEventListener("click", () => navigateLightbox(-1));
     if (nextBtn) nextBtn.addEventListener("click", () => navigateLightbox(1));
 
-    lightbox.addEventListener("click", (event) => {
-      if (event.target === lightbox) {
-        closeLightbox();
+    attachLightDismissFallback(lightbox);
+
+    lightbox.addEventListener("cancel", (event) => {
+      if (!supportsTopLayerExit()) {
+        event.preventDefault();
+        closeTopLayerDialog(lightbox);
       }
     });
 
+    lightbox.addEventListener("close", () => {
+      activeLightboxIndex = -1;
+      lightbox.returnValue = "";
+    });
+
     lightbox.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        closeLightbox();
-        return;
-      }
       if (event.key === "ArrowLeft") {
         event.preventDefault();
         navigateLightbox(-1);
@@ -945,9 +1059,7 @@
       if (event.key === "ArrowRight") {
         event.preventDefault();
         navigateLightbox(1);
-        return;
       }
-      trapFocus(event, lightbox);
     });
   }
 
@@ -961,9 +1073,7 @@
       const workOk =
         state.galleryWorkId === "all" || item.id === state.galleryWorkId;
       return typeOk && workOk;
-    })
-      .slice()
-      .sort((a, b) => b.year - a.year);
+    }).toSorted((a, b) => b.year - a.year);
 
     const countEl = document.querySelector("#gallery-count");
     if (countEl) {
@@ -972,7 +1082,7 @@
         .replace("{total}", window.WORKS_DATA.length);
     }
 
-    mount.innerHTML = "";
+    mount.replaceChildren();
 
     if (!currentGalleryItems.length) {
       const empty = document.createElement("div");
@@ -998,7 +1108,7 @@
       figure.innerHTML = `
         <button type="button" class="gallery-trigger" aria-label="${escapeHtml(openLabel)}">
           <div class="gallery-thumb">
-            <img src="${escapeHtml(item.poster)}" alt="${escapeHtml(title)}" loading="lazy" referrerpolicy="no-referrer" />
+            <img src="${escapeHtml(item.poster)}" alt="${escapeHtml(title)}" width="800" height="1200" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
             <span class="gallery-badge">${escapeHtml(labelType)}</span>
           </div>
           <figcaption>
@@ -1028,7 +1138,7 @@
       years.map((y) => ({ key: y, label: y }))
     );
 
-    bar.innerHTML = "";
+    bar.replaceChildren();
     options.forEach((opt) => {
       const btn = document.createElement("button");
       const isActive = state.newsYear === opt.key;
@@ -1054,7 +1164,7 @@
       (item) => state.newsYear === "all" || item.year === state.newsYear
     );
 
-    mount.innerHTML = "";
+    mount.replaceChildren();
     items.forEach((item) => {
       const title = currentLang === "zh" ? item.titleZh : item.titleEn;
       const summary = currentLang === "zh" ? item.summaryZh : item.summaryEn;
@@ -1143,7 +1253,7 @@
       });
       const maxCount = Math.max(...counts.map((c) => c.total), 1);
 
-      decadeMount.innerHTML = "";
+      decadeMount.replaceChildren();
       counts.forEach((row) => {
         const pct = Math.round((row.total / maxCount) * 100);
         const sub = text("decadeSubTpl")
@@ -1186,7 +1296,7 @@
       );
       const maxGenre = Math.max(...sortedGenres.map((g) => g[1]), 1);
 
-      genreMount.innerHTML = "";
+      genreMount.replaceChildren();
       sortedGenres.forEach(([genreName, count]) => {
         const barPct = Math.round((count / maxGenre) * 100);
         const sharePct = Math.round((count / total) * 100);
@@ -1231,7 +1341,7 @@
     const panel = document.querySelector("#era-detail-panel");
     if (!selector || !panel || !window.CAREER_ERAS) return;
 
-    selector.innerHTML = "";
+    selector.replaceChildren();
     window.CAREER_ERAS.forEach((era) => {
       const isActive = era.id === state.activeEraId;
       const btn = document.createElement("button");
@@ -1262,8 +1372,7 @@
 
     const eraWorks = (window.WORKS_DATA || [])
       .filter((w) => w.era === activeEra.id)
-      .slice()
-      .sort((a, b) => a.year - b.year);
+      .toSorted((a, b) => a.year - b.year);
 
     const span = currentLang === "zh" ? activeEra.spanZh : activeEra.spanEn;
     const title = currentLang === "zh" ? activeEra.titleZh : activeEra.titleEn;
@@ -1324,8 +1433,8 @@
     const mount = document.querySelector("#rating-bars");
     if (!mount || !window.RATING_SNAPSHOT) return;
 
-    mount.innerHTML = "";
-    const sorted = window.RATING_SNAPSHOT.slice().sort(
+    mount.replaceChildren();
+    const sorted = window.RATING_SNAPSHOT.toSorted(
       (a, b) => b.rating - a.rating
     );
 
@@ -1371,10 +1480,8 @@
     const mount = document.querySelector("#awards-timeline");
     if (!mount || !window.AWARD_MILESTONES) return;
 
-    mount.innerHTML = "";
-    window.AWARD_MILESTONES.slice()
-      .sort((a, b) => b.year - a.year)
-      .forEach((item) => {
+    mount.replaceChildren();
+    window.AWARD_MILESTONES.toSorted((a, b) => b.year - a.year).forEach((item) => {
         const status = currentLang === "zh" ? item.statusZh : item.statusEn;
         const node = document.createElement("article");
         node.className = "mini-item";
@@ -1401,6 +1508,16 @@
   function setupReveal() {
     const nodes = document.querySelectorAll("[data-reveal]:not(.in)");
     if (!nodes.length) return;
+
+    // Native CSS scroll-driven view() timeline handles reveal on compositor when supported
+    if (
+      window.CSS &&
+      typeof window.CSS.supports === "function" &&
+      window.CSS.supports("(animation-timeline: view()) and (animation-range: entry)")
+    ) {
+      nodes.forEach((node) => node.classList.add("in"));
+      return;
+    }
 
     if (
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
@@ -1596,6 +1713,9 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    ensurePopoverPolyfill();
+    setupResponsiveNavbar();
+
     const switchBtn = document.querySelector("#lang-switch");
     if (switchBtn) {
       switchBtn.addEventListener("click", () => {

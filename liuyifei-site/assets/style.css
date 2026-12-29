@@ -1,4 +1,6 @@
 :root {
+  color-scheme: dark;
+  accent-color: #e6bf73;
   --bg: #090a0f;
   --bg-elevated: #11131b;
   --surface: rgba(20, 23, 33, 0.72);
@@ -33,6 +35,19 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  scrollbar-color: rgba(230, 191, 115, 0.45) #11131b;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::selection {
+  background: rgba(230, 191, 115, 0.34);
+  color: #ffffff;
 }
 
 html,
@@ -52,11 +67,7 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-}
-
-body.modal-open {
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 body::before {
@@ -127,23 +138,33 @@ a:hover {
   z-index: 1;
 }
 
-/* Sticky Frosted Navigation Bar */
+/* Sticky Frosted Navigation Bar (Responsive Popover Navbar) */
 .topbar {
   position: sticky;
-  top: 0;
+  inset-block-start: 0;
   z-index: 40;
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   background: rgba(9, 10, 15, 0.78);
   border-bottom: 1px solid var(--line);
+  view-transition-name: site-topbar;
+}
+
+.topbar.is-measuring * {
+  transition: none !important;
 }
 
 .topbar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 14px 0;
+  gap: 16px;
+  padding-block: 14px;
+}
+
+.topbar-inner > * {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .brand {
@@ -176,34 +197,161 @@ a:hover {
   background: rgba(230, 191, 115, 0.08);
 }
 
-.nav {
+.site-nav {
+  display: flex;
+  align-items: center;
+}
+
+.menu-button {
+  anchor-name: --menu-button;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 7px 14px;
+  min-block-size: 36px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.menu-button:hover {
+  border-color: rgba(230, 191, 115, 0.6);
+  background: rgba(230, 191, 115, 0.12);
+  color: var(--accent-bright);
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+.site-menu {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  position: fixed;
+  inset: auto;
+  /* Fallback offset for browsers without CSS Anchor Positioning */
+  inset-block-start: 4.25rem;
+  inset-block-start: anchor(--menu-button bottom);
+  inset-inline-end: 1rem;
+  inline-size: min(80dvw, 18rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 5.5rem);
+  margin-block-start: 0.5rem;
+  overflow: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-strong);
+  background: rgba(15, 18, 28, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transition-property: opacity, translate, display, overlay;
+  transition-duration: 0.22s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-menu {
+    translate: 0 -8px;
+  }
+}
+
+.site-menu:is(:popover-open, .\:popover-open) {
+  display: grid;
+  gap: 4px;
+  opacity: 1;
+  translate: 0 0;
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+
+.site-menu::backdrop {
+  background: rgba(5, 6, 10, 0.45);
+}
+
+.site-menu li {
+  margin: 0;
+  padding: 0;
+}
+
+.site-menu a {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.site-menu a:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.site-menu a[aria-current="page"],
+.site-menu a.active {
+  color: #0e1016;
+  background: var(--accent);
+  font-weight: 600;
+}
+
+/* Wide Inline Layout (set dynamically when row fits) */
+.topbar.is-wide .menu-button {
+  display: none;
+}
+
+.topbar.is-wide .site-menu {
+  position: static;
   display: flex;
   align-items: center;
   gap: 6px;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  overflow: visible;
+  margin: 0;
   padding: 4px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--line);
+  box-shadow: none;
+  backdrop-filter: none;
+  opacity: 1;
+  translate: none;
 }
 
-.nav a {
-  color: var(--muted);
+.topbar.is-wide .site-menu::backdrop {
+  display: none;
+}
+
+.topbar.is-wide .site-menu a {
   font-size: 13.5px;
-  font-weight: 500;
   padding: 7px 15px;
   border-radius: 999px;
-  transition: color 0.18s ease, background 0.18s ease;
 }
 
-.nav a:hover {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.06);
+.topbar:not(.is-wide) .freshness-pill {
+  display: none;
 }
 
-.nav a.active {
-  color: #0e1016;
-  background: var(--accent);
-  font-weight: 600;
+.topbar:not(.is-wide) .site-nav {
+  margin-inline-start: auto;
 }
 
 .topbar-actions {
@@ -452,6 +600,7 @@ a:hover {
 
 .poster-card img {
   width: 100%;
+  block-size: auto;
   aspect-ratio: 2 / 3;
   object-fit: cover;
   object-position: center 15%;
@@ -686,6 +835,7 @@ a:hover {
 .filter-pills {
   display: flex;
   flex-wrap: wrap;
+  flex-wrap: balance;
   gap: 8px;
 }
 
@@ -717,6 +867,7 @@ a:hover {
 }
 
 .work-card {
+  container: card / inline-size;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -726,6 +877,15 @@ a:hover {
   flex-direction: column;
   cursor: pointer;
   transition: transform 0.24s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+@container card (inline-size < 270px) {
+  .work-card .content {
+    padding: 14px;
+  }
+  .work-title {
+    font-size: 19px;
+  }
 }
 
 .work-card:hover {
@@ -742,6 +902,7 @@ a:hover {
 
 .work-card img {
   width: 100%;
+  block-size: auto;
   aspect-ratio: 2 / 3;
   object-fit: cover;
   object-position: center 15%;
@@ -780,6 +941,7 @@ a:hover {
 .badge-row {
   display: flex;
   flex-wrap: wrap;
+  flex-wrap: balance;
   gap: 6px;
 }
 
@@ -825,6 +987,7 @@ a:hover {
 .tag-list {
   display: flex;
   flex-wrap: wrap;
+  flex-wrap: balance;
   gap: 6px;
 }
 
@@ -1246,6 +1409,7 @@ a:hover {
 
 .gallery-item img {
   width: 100%;
+  block-size: auto;
   aspect-ratio: 2 / 3;
   object-fit: cover;
   object-position: center 15%;
@@ -1415,34 +1579,75 @@ a:hover {
   line-height: 1.6;
 }
 
-/* Modal & Lightbox */
-.modal-backdrop {
+/* Native <dialog> Modal & Lightbox (Top Layer + Scroll Containment + @starting-style) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(5, 6, 10, 0);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.modal-dialog {
   position: fixed;
   inset: 0;
-  z-index: 100;
-  background: rgba(5, 6, 10, 0.86);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.modal-backdrop[hidden] {
-  display: none;
-}
-
-.modal-dialog {
-  position: relative;
-  width: min(900px, 96vw);
-  max-height: 90vh;
+  margin: auto;
+  inline-size: min(900px, 94dvw);
+  max-inline-size: 94dvw;
+  max-block-size: 90dvh;
   overflow-y: auto;
+  color: var(--text);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
   background: linear-gradient(165deg, rgba(24, 28, 40, 0.98) 0%, rgba(12, 14, 21, 0.98) 100%);
   box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   padding: 28px;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.modal-dialog {
+    transform: scale(0.95);
+  }
+}
+
+dialog.modal-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1);
+
+    @starting-style {
+      transform: scale(0.95);
+    }
+  }
+}
+
+dialog.modal-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgba(5, 6, 10, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  @starting-style {
+    background-color: rgba(5, 6, 10, 0);
+    backdrop-filter: blur(0px);
+  }
 }
 
 .modal-close {
@@ -1479,6 +1684,7 @@ a:hover {
 
 .work-modal-poster img {
   width: 100%;
+  block-size: auto;
   aspect-ratio: 2 / 3;
   object-fit: cover;
   object-position: center 15%;
@@ -1558,8 +1764,8 @@ a:hover {
 }
 
 /* Lightbox */
-.lightbox-dialog {
-  width: min(1000px, 96vw);
+dialog.lightbox-dialog {
+  inline-size: min(1000px, 94dvw);
   padding: 20px 24px 26px;
 }
 
@@ -1727,7 +1933,7 @@ a:hover {
   line-height: 1.8;
 }
 
-/* Motion */
+/* Motion (Scroll-Driven Reveal with IntersectionObserver Fallback) */
 .reveal {
   opacity: 0;
   transform: translateY(16px);
@@ -1737,6 +1943,35 @@ a:hover {
 .reveal.in {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes reveal-enter {
+      from {
+        opacity: 0;
+        translate: 0 18px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+      animation: reveal-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+
+    .hero.reveal,
+    .hero .reveal {
+      animation: none;
+    }
+  }
 }
 
 .poster-focus {
@@ -1804,26 +2039,19 @@ a:hover {
 
 @media (max-width: 740px) {
   .topbar-inner {
-    flex-wrap: wrap;
-    gap: 10px 12px;
+    gap: 10px;
+  }
+
+  .brand-main {
+    font-size: 20px;
+  }
+
+  .brand-sub {
+    display: none;
   }
 
   .freshness-pill {
     display: none;
-  }
-
-  .nav {
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
-    gap: 4px;
-  }
-
-  .nav a {
-    flex: 1;
-    text-align: center;
-    padding: 7px 6px;
-    font-size: 12.5px;
   }
 
   .bento-grid,
@@ -1874,7 +2102,7 @@ a:hover {
     flex: 1;
   }
 
-  .modal-dialog {
+  dialog.modal-dialog {
     padding: 20px;
   }
 
@@ -1915,6 +2143,12 @@ a:hover {
     scroll-behavior: auto;
   }
 
+  dialog.modal-dialog,
+  dialog.modal-dialog::backdrop,
+  .site-menu {
+    transition-duration: 0.1s;
+  }
+
   .reveal,
   .reveal.in,
   .metric-fill,
@@ -1933,5 +2167,14 @@ a:hover {
     transition: none !important;
     transform: none !important;
     opacity: 1 !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .site-menu a[aria-current="page"],
+  .filter-btn.is-active,
+  .era-tab.is-active {
+    border: 2px solid Highlight;
+    outline: 1px solid Highlight;
   }
 }
